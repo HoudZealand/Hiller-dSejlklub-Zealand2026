@@ -10,10 +10,10 @@ namespace SailingLibrary.Interfaces
         int Count { get; }
         void AddBoat(IBoat boat);
         void RemoveBoat(string ID);
-        void UpdateBoat(int IBoat newBoat);
-        List<IMember> GetAll();
-        List<IMember> GetAllByType(MemberType memberType);
+        void UpdateBoat(int ID, BoatType boatType, string? name, string? model);
+        List<IBoat> GetAll();
+        List<IBoat> GetBoatsByType(BoatType boatType);
         void PrintAll();
-        void AdminPrintAll();
+        string ToString();
     }
 }
