@@ -29,27 +29,9 @@ namespace SailingLibrary.Services
 
         public void UpdateMember(string oldPhone, MemberType memberType, string? name, string? phone, string? email, string? address)
         {
-            _members[oldPhone].ChangeMemberType(memberType);
-
-            if (name != null || name.Length > 0)
-            {
-                _members[oldPhone].ChangeName(name);
-            }
-
-            if (phone != null || phone.Length > 0)
-            {
-                _members[oldPhone].ChangePhone(phone);
-            }
-
-            if (email != null || email.Length > 0)
-            {
-                _members[oldPhone].ChangeEmail(email);
-            }
-
-            if (address != null || address.Length > 0)
-            {
-                _members[oldPhone].ChangeAddress(address);
-            }
+            RemoveMember(oldPhone);
+            Member member = new(name, phone, email, address, memberType);
+            AddMember(member);
         }
 
         public List<IMember> GetAll()
