@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SailingLibrary.Models;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
@@ -9,8 +10,15 @@ namespace SailingLibrary.Interfaces
     {
         string Name { get; }
         string Phone { get; }
-        bool IsAdmin { get; set; }
-        void ChangeName(IMember member);
-        void ChangePhone(IMember member);
+        string Email { get; }
+        string Address { get; }
+
+        MemberType TheMemberType { get; }
+        void ChangeName(string name);
+        void ChangePhone(string phone);
+        void ChangeEmail(string email);
+        void ChangeAddress(string address);
+        void ChangeMemberType(MemberType memberType);
+        string AdminToString();
     }
 }

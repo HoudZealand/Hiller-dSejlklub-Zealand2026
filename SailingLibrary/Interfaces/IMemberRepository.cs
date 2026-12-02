@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SailingLibrary.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -8,7 +9,12 @@ namespace SailingLibrary.Interfaces
     {
         int Count { get; }
         void AddMember(IMember member);
-        void DeleteMember(IMember member);
+        void RemoveMember(string phone);
+        void UpdateMember(string oldPhone, MemberType memberType, string? name, string? phone, string? email, string? address);
+        List<IMember> GetAll();
+        List<IMember> GetAllByType(MemberType memberType);
+        void PrintAll();
+        void AdminPrintAll();
 
     }
 }
