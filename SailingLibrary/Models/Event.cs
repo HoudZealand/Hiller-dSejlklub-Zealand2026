@@ -1,0 +1,33 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using SailingLibrary.Interfaces;
+
+namespace SailingLibrary.Models
+{
+    public class Event : IEvent
+    {
+        private static int globalID;
+        private static int NewID { get { return ++globalID; } }
+        public int ID { get; }
+
+        public string Info { get; set; }
+        public IMember Creator { get; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+
+        public Event(string info, IMember creator, DateTime startDate, DateTime endDate)
+        {
+            ID = NewID;
+            Info = info;
+            Creator = creator;
+            StartDate = startDate;
+            EndDate = endDate;
+        }
+
+        public override string ToString()
+        {
+            return $"ID: {ID}, Creator: {Creator}, Info: {Info}, Start Date: {StartDate}, End Date: {EndDate}";
+        }
+    }
+}

@@ -1,0 +1,45 @@
+﻿using SailingLibrary.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+
+namespace SailingLibrary.Models
+{
+    public class Boat : IBoat
+    {
+        private static int globalID;
+        private static int NewID { get { return ++globalID; } }
+        
+        public int ID { get; private set; }
+
+        public string Name { get; private set; }
+
+        public string Model { get; private set; }
+
+        public BoatType TheBoatType { get; private set; }
+        public Boat(string name, string model, BoatType theBoatType)
+        {
+            Name = name;
+            Model = model;
+            TheBoatType = theBoatType;
+            ID = NewID;
+
+        }
+
+        public void ChangeName(string name)
+        {
+            Name = name;
+        }
+
+        public void ChangeModel(string model)
+        {
+            Model = model;
+        }
+
+        public void ChangeBoatType(BoatType boatType)
+        {
+            TheBoatType = boatType;
+        }
+    }
+}
