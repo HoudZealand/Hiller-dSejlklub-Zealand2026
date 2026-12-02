@@ -1,4 +1,5 @@
 ﻿using ConsoleMenu.Controllers.Members;
+using SailingLibrary.Interfaces;
 using SailingLibrary.Models;
 using SailingLibrary.Services;
 using System;
@@ -63,7 +64,12 @@ namespace ConsoleMenu.Menu
                     case "2":
                         // Update Member
                         Console.WriteLine("Choice 2");
-                        Console.WriteLine("Enter current phone number of member to update:");
+                        Console.WriteLine("Enter phone number of member to update:");
+                        foreach (IMember member in _memberRepository.GetAll())
+                        {
+                            Console.Write(member.Name + " ");
+                            Console.WriteLine(member.Phone);
+                        }
                         string oldPhone = Console.ReadLine();
                         Console.WriteLine("Enter new member type:");
                         foreach (MemberType thisMemberType in Enum.GetValues(typeof(MemberType)))
@@ -85,7 +91,12 @@ namespace ConsoleMenu.Menu
                     case "3":
                         // Remove Member
                         Console.WriteLine("Choice 3");
-                        Console.WriteLine("Enter phone number");
+                        Console.WriteLine("Enter phone number of member to remove:");
+                        foreach (IMember member in _memberRepository.GetAll())
+                        {
+                            Console.Write(member.Name + " ");
+                            Console.WriteLine(member.Phone);
+                        }
                         string removingPhone = Console.ReadLine();
                         _memberRepository.RemoveMember(removingPhone);
                         Console.WriteLine("Member removed");
