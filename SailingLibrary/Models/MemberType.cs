@@ -6,6 +6,6 @@ namespace SailingLibrary.Models
 {
     public enum MemberType
     {
-        Member, Admin, Coach
+        Member = 1, Admin, Coach
     }
 }
