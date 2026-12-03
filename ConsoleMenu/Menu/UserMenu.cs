@@ -19,7 +19,8 @@ namespace ConsoleMenu.Menu
                                                 "6. Add New Event\n\t" +
                                                 "7. Remove Event\n\t" +
                                                 "8. View All Events\n\t" +
-                                                "Q.Afslut\n\n\t" +
+                                                "9. Edit Event\n\t" +
+                                                "Q. Afslut\n\n\t" +
                                                 "Indtast valg:";
         private static string ReadChoice(string choices)
         {
@@ -138,8 +139,8 @@ namespace ConsoleMenu.Menu
                                 break;
                             }
 
-                            Console.WriteLine("Enter event host by name");
                             _memberRepository.PrintAll();
+                            Console.WriteLine("Enter event host by name");
                             IMember creator;
                             try
                             {
@@ -207,13 +208,145 @@ namespace ConsoleMenu.Menu
                     case "7":
                         {
                             // Remove Event
-
+                            _eventRepository.PrintAll();
+                            if (_eventRepository.Count == 0) Console.WriteLine("nothing here :(");
+                            Console.WriteLine("Select event by ID");
+                            string selectedString = Console.ReadLine();
+                            while(selectedString == null)
+                            {
+                                Console.WriteLine("Enter an ID");
+                                selectedString = Console.ReadLine();
+                            }
+                            int selectedInt;
+                            try
+                            {
+                                selectedInt = int.Parse(selectedString);
+                            }
+                            catch(Exception e)
+                            {
+                                Console.WriteLine(e.StackTrace);
+                                Console.ReadLine();
+                                break;
+                            }
+                            _eventRepository.RemoveEvent(selectedInt);
 
                             break;
                         }
                     case "8":
                         {
                             // Show All Events
+                            _eventRepository.PrintAll();
+                            if(_eventRepository.Count == 0) Console.WriteLine("nothing here :(");
+                            Console.ReadLine();
+
+                            break;
+                        }
+                    case "9":
+                        {
+                            // Edit event
+                            _eventRepository.PrintAll();
+                            if (_eventRepository.Count == 0) Console.WriteLine("nothing here :(");
+                            Console.WriteLine("Select event by ID");
+                            string selectedString = Console.ReadLine();
+                            while (selectedString == null)
+                            {
+                                Console.WriteLine("Enter an ID");
+                                selectedString = Console.ReadLine();
+                            }
+                            int selectedInt;
+                            try
+                            {
+                                selectedInt = int.Parse(selectedString);
+                            }
+                            catch (Exception e)
+                            {
+                                Console.WriteLine(e.StackTrace);
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            Console.WriteLine("Enter event info (leave empty if you don't want to edit)");
+                            string? info = Console.ReadLine();
+
+                            /*_memberRepository.PrintAll();
+                            Console.WriteLine("Enter event host by name (leave empty if you don't want to edit)");
+                            IMember? creator;
+                            string? selectedMember = Console.ReadLine();
+                            if (selectedMember != null)
+                            {
+                                try
+                                {
+                                    creator = _memberRepository.GetMemberByName(Console.ReadLine());
+                                }
+                                catch (ArgumentException e)
+                                {
+                                    Console.WriteLine(e.Message);
+                                    Console.ReadLine();
+                                    break;
+                                }
+                            }
+                            else creator = null;*/
+
+                            Console.WriteLine("Enter the day of the event (dd-mm-yyyy format) (leave empty if you don't want to edit)");
+                            string? fullDateString = Console.ReadLine();
+                            DateTime? startDate, endDate;
+                            
+                            if (fullDateString != "")
+                            {
+                                string[] fullDate = fullDateString.Split('-');
+                                int year, month, day;
+                                try
+                                {
+                                    year = int.Parse(fullDate[2]);
+                                    month = int.Parse(fullDate[1]);
+                                    day = int.Parse(fullDate[0]);
+                                }
+                                catch (Exception e)
+                                {
+                                    Console.WriteLine(e.StackTrace);
+                                    Console.ReadLine();
+                                    break;
+                                }
+
+                                Console.WriteLine("Enter the start-time of the event (hh:mm format)");
+                                string[] fullStartTime = Console.ReadLine().Split(':');
+                                int startHour, startMinute;
+                                try
+                                {
+                                    startHour = int.Parse(fullStartTime[1]);
+                                    startMinute = int.Parse(fullStartTime[0]);
+                                }
+                                catch (Exception e)
+                                {
+                                    Console.WriteLine(e.StackTrace);
+                                    Console.ReadLine();
+                                    break;
+                                }
+                                startDate = new DateTime(year, month, day, startHour, startMinute, 0);
+
+                                Console.WriteLine("Enter the end-time of the event (hh:mm format)");
+                                string[] fullEndTime = Console.ReadLine().Split(':');
+                                int endHour, endMinute;
+                                try
+                                {
+                                    endHour = int.Parse(fullEndTime[1]);
+                                    endMinute = int.Parse(fullEndTime[0]);
+                                }
+                                catch (Exception e)
+                                {
+                                    Console.WriteLine(e.StackTrace);
+                                    Console.ReadLine();
+                                    break;
+                                }
+                                endDate = new DateTime(year, month, day, endHour, endMinute, 0);
+                            }
+                            else
+                            {
+                                startDate = null;
+                                endDate = null;
+                            }
+
+                            _eventRepository.UpdateEvent(selectedInt, info, startDate, endDate);
 
                             break;
                         }

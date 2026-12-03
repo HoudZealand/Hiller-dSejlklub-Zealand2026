@@ -33,7 +33,7 @@ namespace SailingLibrary.Services
 
             if (info != null) _events[id].Info = info;
             if (startDate != null) _events[id].StartDate = (DateTime) startDate;
-            if (endDate != null) _events[id].EndDate = (DateTime)endDate;
+            if (endDate != null) _events[id].EndDate = (DateTime) endDate;
         }
 
         public List<IEvent> GetAll()
