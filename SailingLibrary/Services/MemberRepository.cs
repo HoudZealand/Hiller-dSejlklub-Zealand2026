@@ -34,6 +34,15 @@ namespace SailingLibrary.Services
             AddMember(member);
         }
 
+        public IMember GetMemberByName(string name)
+        {
+            foreach(IMember m in _members.Values)
+            {
+                if (m.Name == name) return m;
+            }
+            throw new ArgumentException("Member does not exist!");
+        }
+
         public List<IMember> GetAll()
         {
             return _members.Values.ToList();

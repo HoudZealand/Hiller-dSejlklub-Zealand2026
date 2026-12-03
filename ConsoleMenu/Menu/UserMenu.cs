@@ -2,21 +2,23 @@
 using SailingLibrary.Interfaces;
 using SailingLibrary.Models;
 using SailingLibrary.Services;
+using System.Globalization;
 
 namespace ConsoleMenu.Menu
 {
     public class UserMenu
     {
         private MemberRepository _memberRepository = new();
+        private EventRepository _eventRepository = new();
 
         private static string mainMenuChoices = "\t1. Add Member\n\t" +
                                                 "2. Update Member\n\t" +
                                                 "3. Remove Member\n\t" +
                                                 "4. See All Members (non-admin)\n\t" +
                                                 "5. See All Members (admin)\n\t" +
-                                                "6.----\n\t" +
-                                                "7.----\n\t" +
-                                                "8.----\n\t" +
+                                                "6. Add New Event\n\t" +
+                                                "7. Remove Event\n\t" +
+                                                "8. View All Events\n\t" +
                                                 "Q.Afslut\n\n\t" +
                                                 "Indtast valg:";
         private static string ReadChoice(string choices)
@@ -34,92 +36,187 @@ namespace ConsoleMenu.Menu
             {
                 switch (theChoice)
                 {
+                    // hey jeg har tilføjet curly brackets til alle dele af switch statementet.
+                    // basically uden dem vil alle lokale variabler der bliver lavet være delt mellem
+                    // alle cases i switch statementet.
+                    // f.eks. name fra case 1 kan tilgås fra alle steder, hvilket kan være irriterende.
                     case "1":
-                        // Add Member
-                        Console.WriteLine("Choice 1");
-                        Console.WriteLine("Enter name:");
-                        string name = Console.ReadLine();
-                        Console.WriteLine("Enter phone number:");
-                        string phone = Console.ReadLine();
-                        Console.WriteLine("Enter email:");
-                        string email = Console.ReadLine();
-                        Console.WriteLine("Enter address:");
-                        string address = Console.ReadLine();
-                        Console.WriteLine("Enter member type:");
-                        foreach (MemberType thisMemberType in Enum.GetValues(typeof(MemberType)))
                         {
-                            Console.Write((int)thisMemberType + " ");
-                            Console.WriteLine(thisMemberType);
+                            // Add Member
+                            Console.WriteLine("Choice 1");
+                            Console.WriteLine("Enter name:");
+                            string name = Console.ReadLine();
+                            Console.WriteLine("Enter phone number:");
+                            string phone = Console.ReadLine();
+                            Console.WriteLine("Enter email:");
+                            string email = Console.ReadLine();
+                            Console.WriteLine("Enter address:");
+                            string address = Console.ReadLine();
+                            Console.WriteLine("Enter member type:");
+                            foreach (MemberType thisMemberType in Enum.GetValues(typeof(MemberType)))
+                            {
+                                Console.Write((int)thisMemberType + " ");
+                                Console.WriteLine(thisMemberType);
+                            }
+                            MemberType memberType = (MemberType)Convert.ToInt32(Console.ReadLine());
+                            AddMemberController addMemberController = new(name, phone, email, address, memberType, _memberRepository);
+                            addMemberController.AddMember();
+                            Console.WriteLine($"Member {name} has been added");
+                            Console.ReadKey();
+                            break;
                         }
-                        MemberType memberType = (MemberType)Convert.ToInt32(Console.ReadLine());
-                        AddMemberController addMemberController = new(name, phone, email, address, memberType, _memberRepository);
-                        addMemberController.AddMember();
-                        Console.WriteLine($"Member {name} has been added");
-                        Console.ReadKey();
-                        break;
                     case "2":
-                        // Update Member
-                        Console.WriteLine("Choice 2");
-                        Console.WriteLine("Enter phone number of member to update:");
-                        foreach (IMember member in _memberRepository.GetAll())
                         {
-                            Console.Write(member.Name + " ");
-                            Console.WriteLine(member.Phone);
+                            // Update Member
+                            Console.WriteLine("Choice 2");
+                            Console.WriteLine("Enter phone number of member to update:");
+                            foreach (IMember member in _memberRepository.GetAll())
+                            {
+                                Console.Write(member.Name + " ");
+                                Console.WriteLine(member.Phone);
+                            }
+                            string oldPhone = Console.ReadLine();
+                            Console.WriteLine("Enter new member type:");
+                            foreach (MemberType thisMemberType in Enum.GetValues(typeof(MemberType)))
+                            {
+                                Console.Write((int)thisMemberType + " ");
+                                Console.WriteLine(thisMemberType);
+                            }
+                            MemberType updatedMemberType = (MemberType)Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine("Enter new name:");
+                            string? updatedName = Console.ReadLine();
+                            Console.WriteLine("Enter new phone number:");
+                            string? updatedPhone = Console.ReadLine();
+                            Console.WriteLine("Enter new email:");
+                            string? updatedEmail = Console.ReadLine();
+                            Console.WriteLine("Enter new address:");
+                            string? updatedAddress = Console.ReadLine();
+                            _memberRepository.UpdateMember(oldPhone, updatedMemberType, updatedName, updatedPhone, updatedEmail, updatedAddress);
+                            break;
                         }
-                        string oldPhone = Console.ReadLine();
-                        Console.WriteLine("Enter new member type:");
-                        foreach (MemberType thisMemberType in Enum.GetValues(typeof(MemberType)))
-                        {
-                            Console.Write((int)thisMemberType + " ");
-                            Console.WriteLine(thisMemberType);
-                        }
-                        MemberType updatedMemberType = (MemberType)Convert.ToInt32(Console.ReadLine());
-                        Console.WriteLine("Enter new name:");
-                        string? updatedName = Console.ReadLine();
-                        Console.WriteLine("Enter new phone number:");
-                        string? updatedPhone = Console.ReadLine();
-                        Console.WriteLine("Enter new email:");
-                        string? updatedEmail = Console.ReadLine();
-                        Console.WriteLine("Enter new address:");
-                        string? updatedAddress = Console.ReadLine();
-                        _memberRepository.UpdateMember(oldPhone, updatedMemberType, updatedName, updatedPhone, updatedEmail, updatedAddress);
-                        break;
                     case "3":
-                        // Remove Member
-                        Console.WriteLine("Choice 3");
-                        Console.WriteLine("Enter phone number of member to remove:");
-                        foreach (IMember member in _memberRepository.GetAll())
                         {
-                            Console.Write(member.Name + " ");
-                            Console.WriteLine(member.Phone);
+                            // Remove Member
+                            Console.WriteLine("Choice 3");
+                            Console.WriteLine("Enter phone number of member to remove:");
+                            foreach (IMember member in _memberRepository.GetAll())
+                            {
+                                Console.Write(member.Name + " ");
+                                Console.WriteLine(member.Phone);
+                            }
+                            string removingPhone = Console.ReadLine();
+                            _memberRepository.RemoveMember(removingPhone);
+                            Console.WriteLine("Member removed");
+                            Console.ReadKey();
+                            break;
                         }
-                        string removingPhone = Console.ReadLine();
-                        _memberRepository.RemoveMember(removingPhone);
-                        Console.WriteLine("Member removed");
-                        Console.ReadKey();
-                        break;
                     case "4":
-                        // See All Members (non-admin)
-                        Console.WriteLine("Choice 4");
-                        _memberRepository.PrintAll();
-                        Console.ReadKey();
-                        break;
+                        {
+                            // See All Members (non-admin)
+                            Console.WriteLine("Choice 4");
+                            _memberRepository.PrintAll();
+                            Console.ReadKey();
+                            break;
+                        }
                     case "5":
-                        // See All Members (admin)
-                        Console.WriteLine("Choice 5");
-                        _memberRepository.AdminPrintAll();
-                        Console.ReadKey();
-                        break;
+                        {
+                            // See All Members (admin)
+                            Console.WriteLine("Choice 5");
+                            _memberRepository.AdminPrintAll();
+                            Console.ReadKey();
+                            break;
+                        }
                     case "6":
-                        // Add Event
+                        {
+                            // Add Event
+                            Console.WriteLine("Enter event info");
+                            string info = Console.ReadLine();
+                            if(info == null)
+                            {
+                                Console.WriteLine("Event info cannot be empty");
+                                Console.ReadLine();
+                                break;
+                            }
 
+                            Console.WriteLine("Enter event host by name");
+                            _memberRepository.PrintAll();
+                            IMember creator;
+                            try
+                            {
+                                creator = _memberRepository.GetMemberByName(Console.ReadLine());
+                            }
+                            catch(ArgumentException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                                break;
+                            }
 
-                        break;
+                            Console.WriteLine("Enter the day of the event (dd-mm-yyyy format)");
+                            string[] fullDate = Console.ReadLine().Split('-');
+                            int year, month, day;
+                            try
+                            {
+                                year = int.Parse(fullDate[2]);
+                                month = int.Parse(fullDate[1]);
+                                day = int.Parse(fullDate[0]);
+                            }
+                            catch (Exception e)
+                            {
+                                Console.WriteLine(e.StackTrace);
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            Console.WriteLine("Enter the start-time of the event (hh:mm format)");
+                            string[] fullStartTime = Console.ReadLine().Split(':');
+                            int startHour, startMinute;
+                            try
+                            {
+                                startHour = int.Parse(fullStartTime[1]);
+                                startMinute = int.Parse(fullStartTime[0]);
+                            }
+                            catch(Exception e)
+                            {
+                                Console.WriteLine(e.StackTrace);
+                                Console.ReadLine();
+                                break;
+                            }
+                            DateTime startDate = new DateTime(year, month, day, startHour, startMinute, 0);
+
+                            Console.WriteLine("Enter the end-time of the event (hh:mm format)");
+                            string[] fullEndTime = Console.ReadLine().Split(':');
+                            int endHour, endMinute;
+                            try
+                            {
+                                endHour = int.Parse(fullEndTime[1]);
+                                endMinute = int.Parse(fullEndTime[0]);
+                            }
+                            catch(Exception e)
+                            {
+                                Console.WriteLine(e.StackTrace);
+                                Console.ReadLine();
+                                break;
+                            }
+                            DateTime endDate = new DateTime(year, month, day, endHour, endMinute, 0);
+
+                            _eventRepository.AddEvent(new Event(info, creator, startDate, endDate));
+
+                            break;
+                        }
                     case "7":
-                        // Remove Event
+                        {
+                            // Remove Event
 
 
-                        break;
+                            break;
+                        }
+                    case "8":
+                        {
+                            // Show All Events
+
+                            break;
+                        }
                     default:
                         Console.WriteLine("Angiv et tal fra 1..4 eller q for afslut");
                         break;
