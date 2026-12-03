@@ -1,4 +1,5 @@
 ﻿using ConsoleMenu.Controllers.Members;
+using SailingLibrary.Data;
 using SailingLibrary.Interfaces;
 using SailingLibrary.Models;
 using SailingLibrary.Services;
@@ -20,6 +21,7 @@ namespace ConsoleMenu.Menu
                                                 "7. Remove Event\n\t" +
                                                 "8. View All Events\n\t" +
                                                 "9. Edit Event\n\t" +
+                                                "99. Add MockData to Repositories\n\t" +
                                                 "Q. Afslut\n\n\t" +
                                                 "Indtast valg:";
         private static string ReadChoice(string choices)
@@ -348,6 +350,12 @@ namespace ConsoleMenu.Menu
 
                             _eventRepository.UpdateEvent(selectedInt, info, startDate, endDate);
 
+                            break;
+                        }
+                    case "99":
+                        {
+                            MockData.AddToRepository(_memberRepository);
+                            MockData.AddToRepository(_eventRepository);
                             break;
                         }
                     default:
