@@ -2,10 +2,6 @@
 using SailingLibrary.Interfaces;
 using SailingLibrary.Models;
 using SailingLibrary.Services;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Threading.Channels;
 
 namespace ConsoleMenu.Menu
 {
@@ -113,6 +109,16 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine("Choice 5");
                         _memberRepository.AdminPrintAll();
                         Console.ReadKey();
+                        break;
+                    case "6":
+                        // Add Event
+
+
+                        break;
+                    case "7":
+                        // Remove Event
+
+
                         break;
                     default:
                         Console.WriteLine("Angiv et tal fra 1..4 eller q for afslut");
