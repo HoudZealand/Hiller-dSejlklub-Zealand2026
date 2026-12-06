@@ -1,10 +1,60 @@
-﻿using System;
+﻿using SailingLibrary.Interfaces;
+using SailingLibrary.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace SailingLibrary.Services
 {
-    internal class BoatRepository
+    public class BoatRepository : IBoatRepository
     {
+        public Dictionary<int, IBoat> _boats;
+        public int Count { get { return _boats.Count; } }
+
+        public BoatRepository()
+        {
+            _boats = new();
+        }
+
+        public void AddBoat(IBoat boat)
+        {
+            _boats.Add(boat.ID, boat);
+        }
+
+        public List<IBoat> GetAll()
+        {
+            return _boats.Values.ToList();
+        }
+
+        public List<IBoat> GetBoatsByType(BoatType boatType)
+        {
+            List<IBoat> returnList = new();
+            foreach (IBoat boat in _boats.Values)
+            {
+                if (boat.TheBoatType == boatType) returnList.Add(boat);
+            }
+            return returnList;
+        }
+
+        public void PrintAll()
+        {
+            
+            foreach (IBoat boat in _boats.Values)
+            {
+                Console.WriteLine(boat.ToString());
+            }
+        }
+
+        public void RemoveBoat(int ID)
+        {
+            _boats.Remove(ID);
+        }
+
+        public void UpdateBoat(int ID, BoatType boatType, string? name, string? model)
+        {
+            _boats[ID].ChangeBoatType(boatType);
+            if (name != null) _boats[ID].ChangeName(name);
+            if (model != null) _boats[ID].ChangeName(model);
+        }
     }
 }

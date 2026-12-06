@@ -9,7 +9,7 @@ namespace SailingLibrary.Interfaces
     {
         int Count { get; }
         void AddBoat(IBoat boat);
-        void RemoveBoat(string ID);
+        void RemoveBoat(int ID);
         void UpdateBoat(int ID, BoatType boatType, string? name, string? model);
         List<IBoat> GetAll();
         List<IBoat> GetBoatsByType(BoatType boatType);
