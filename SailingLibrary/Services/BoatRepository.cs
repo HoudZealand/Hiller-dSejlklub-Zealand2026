@@ -53,8 +53,8 @@ namespace SailingLibrary.Services
         public void UpdateBoat(int ID, BoatType boatType, string? name, string? model)
         {
             _boats[ID].ChangeBoatType(boatType);
-            if (name != null) _boats[ID].ChangeName(name);
-            if (model != null) _boats[ID].ChangeName(model);
+            if (name != null || name.Length > 0) _boats[ID].ChangeName(name);
+            if (model != null || model.Length > 0) _boats[ID].ChangeModel(model);
         }
     }
 }

@@ -41,5 +41,10 @@ namespace SailingLibrary.Models
         {
             TheBoatType = boatType;
         }
+
+        public override string ToString()
+        {
+            return $"Name: {Name}; Model: {Model}; Boat Type: {TheBoatType}";
+        }
     }
 }

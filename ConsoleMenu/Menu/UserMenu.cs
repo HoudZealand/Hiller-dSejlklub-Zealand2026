@@ -11,6 +11,7 @@ namespace ConsoleMenu.Menu
     {
         private MemberRepository _memberRepository = new();
         private EventRepository _eventRepository = new();
+        private BoatRepository _boatRepository = new();
 
         private static string mainMenuChoices = "\t1. Add Member\n\t" +
                                                 "2. Update Member\n\t" +
@@ -21,6 +22,10 @@ namespace ConsoleMenu.Menu
                                                 "7. Remove Event\n\t" +
                                                 "8. View All Events\n\t" +
                                                 "9. Edit Event\n\t" +
+                                                "10. Add boat\n\t" +
+                                                "11. Update boat\n\t" + 
+                                                "12. Remove boat\n\t" +
+                                                "13. See all boats\n\t" +
                                                 "99. Add MockData to Repositories\n\t" +
                                                 "Q. Afslut\n\n\t" +
                                                 "Indtast valg:";
@@ -352,10 +357,88 @@ namespace ConsoleMenu.Menu
 
                             break;
                         }
+                    case "10":
+                        {
+                            // add boat
+                            Console.WriteLine("Choice 10");
+                            Console.WriteLine("Enter name:");
+                            string name = Console.ReadLine();
+                            Console.WriteLine("Enter model:");
+                            string model = Console.ReadLine();
+                            Console.WriteLine("Enter boat type:");
+                            foreach (BoatType theBoatType in Enum.GetValues(typeof(BoatType)))
+                            {
+                                Console.Write((int)theBoatType + " ");
+                                Console.WriteLine(theBoatType);
+                            }
+                            BoatType boatType = (BoatType)Convert.ToInt32(Console.ReadLine());
+                            AddBoatController addBoatController = new(name, model, boatType, _boatRepository);
+                            addBoatController.AddBoat();
+                            
+                            Console.WriteLine($"Boat {name} has been added");
+                            Console.ReadKey();
+                            break;
+                        }
+                    case "11":
+                        {
+                            // update boat
+                            Console.WriteLine("Choice 11");
+                            Console.WriteLine("Enter ID of boat to update:");
+                            foreach (IBoat boat in _boatRepository.GetAll())
+                            {
+                                Console.Write(boat.Name + " ");
+                                Console.WriteLine("ID: " + boat.ID);
+                            }
+                            int ID = Convert.ToInt32(Console.ReadLine());
+                            if (!_boatRepository._boats.ContainsKey(ID))
+                            {
+                                Console.WriteLine("The given boat ID does not correspond to an existing boat");
+                                Console.ReadLine();
+                                break;
+                            }
+                            Console.WriteLine("Enter new boat type:");
+                            foreach (BoatType theBoatType in Enum.GetValues(typeof(BoatType)))
+                            {
+                                Console.Write((int)theBoatType + " ");
+                                Console.WriteLine(theBoatType);
+                            }
+                            BoatType updatedBoatType = (BoatType)Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine("Enter new name:");
+                            string? updatedName = Console.ReadLine();
+                            Console.WriteLine("Enter new model:");
+                            string? updatedModel = Console.ReadLine();
+                            _boatRepository.UpdateBoat(ID, updatedBoatType, updatedName, updatedModel);
+                            break;
+                        }
+                    case "12":
+                        {
+                            // remove boat
+                            Console.WriteLine("Choice 12");
+                            Console.WriteLine("Enter ID of boat to remove:");
+                            foreach (IBoat boat in _boatRepository.GetAll())
+                            {
+                                Console.Write(boat.Name + " ");
+                                Console.WriteLine("ID: " + boat.ID);
+                            }
+                            int removalID = Convert.ToInt32(Console.ReadLine());
+                            _boatRepository.RemoveBoat(removalID);
+                            Console.WriteLine("Boat removed");
+                            Console.ReadKey();
+                            break;
+                        }
+                    case "13":
+                        {
+                            // see all boats
+                            Console.WriteLine("Choice 13");
+                            _boatRepository.PrintAll();
+                            Console.ReadKey();
+                            break;
+                        }
                     case "99":
                         {
                             MockData.AddToRepository(_memberRepository);
                             MockData.AddToRepository(_eventRepository);
+                            MockData.AddToRepository(_boatRepository);
                             break;
                         }
                     default:

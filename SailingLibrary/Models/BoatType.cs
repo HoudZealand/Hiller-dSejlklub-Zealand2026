@@ -6,6 +6,6 @@ namespace SailingLibrary.Models
 {
     public enum BoatType
     {
-        TERA, FERA, LASERJOLLE, EUROPAJOLLE, SNIPEJOLLE, WAYFARER, LYNÆS
+        TERA = 1, FERA, LASERJOLLE, EUROPAJOLLE, SNIPEJOLLE, WAYFARER, LYNÆS
     }
 }
