@@ -24,7 +24,7 @@ namespace SailingLibrary.Models
 
         public override string ToString()
         {
-            return $"Creation Date: {CreationDate}, Creator: {Creator}, Info: {Info}";
+            return $"ID: {ID}, Creation Date: {CreationDate}, Creator: {Creator}, Info: {Info}";
         }
     }
 }

@@ -4,6 +4,7 @@ using SailingLibrary.Interfaces;
 using SailingLibrary.Models;
 using SailingLibrary.Services;
 using System.Globalization;
+using System.Runtime.InteropServices;
 
 namespace ConsoleMenu.Menu
 {
@@ -12,6 +13,7 @@ namespace ConsoleMenu.Menu
         private MemberRepository _memberRepository = new();
         private EventRepository _eventRepository = new();
         private BoatRepository _boatRepository = new();
+        private BlogPostRepository _blogPostRepository = new();
 
         private static string mainMenuChoices = "\t1. Add Member\n\t" +
                                                 "2. Update Member\n\t" +
@@ -463,18 +465,103 @@ namespace ConsoleMenu.Menu
                     case "14":
                         {
                             // add blogpost
+                            Console.WriteLine("Choice 14");
+                            DateTime creationDate = DateTime.Today;
+
+                            Console.WriteLine("Enter post creator by name");
+                            _memberRepository.PrintAll();
+                            IMember creator;
+                            try
+                            {
+                                creator = _memberRepository.GetMemberByName(Console.ReadLine());
+                            }
+                            catch (ArgumentException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            Console.WriteLine("Enter post info");
+                            string info = Console.ReadLine();
+                            while(info == "")
+                            {
+                                Console.WriteLine("Enter post info");
+                                info = Console.ReadLine();
+                            }
+
+                            _blogPostRepository.AddPost(new BlogPost(creationDate, creator, info));
 
                             break;
                         }
                     case "15":
                         {
                             // edit blogpost
+                            Console.WriteLine("Choice 15");
+                            Console.WriteLine("Select blog post by ID");
+                            try {
+                                _blogPostRepository.PrintAll();
+                            }
+                            catch (NullReferenceException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                                break;
+                            }
+                            int id;
+                            while(!int.TryParse(Console.ReadLine(), out id))
+                            {
+                                Console.WriteLine("Please enter a valid ID");
+                            }
+                            try
+                            {
+                                _blogPostRepository.GetByID(id);
+                            }
+                            catch (ArgumentException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            Console.WriteLine("Enter edited info:");
+                            Console.WriteLine(_blogPostRepository.GetByID(id).Info);
+
+                            string info = Console.ReadLine();
+
+                            _blogPostRepository.UpdatePost(id, info);
 
                             break;
                         }
                     case "16":
                         {
                             // remove blogpost
+                            Console.WriteLine("Choice 16");
+                            Console.WriteLine("Select blog post by ID");
+                            try
+                            {
+                                _blogPostRepository.PrintAll();
+                            }
+                            catch (NullReferenceException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                                break;
+                            }
+                            int id;
+                            while (!int.TryParse(Console.ReadLine(), out id))
+                            {
+                                Console.WriteLine("Please enter a valid ID");
+                            }
+                            try
+                            {
+                                _blogPostRepository.RemovePost(id);
+                            }
+                            catch (ArgumentException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                            }
 
                             break;
                         }
