@@ -26,7 +26,7 @@ namespace SailingLibrary.Services
             if (_events.ContainsKey(id)) _events.Remove(id);
             else throw new ArgumentException("Event doesn't exist!");
         }
-
+        
         public void UpdateEvent(int id, string? info, DateTime? startDate, DateTime? endDate)
         {
             if (!_events.ContainsKey(id)) throw new ArgumentException("Event doesn't exist!");
