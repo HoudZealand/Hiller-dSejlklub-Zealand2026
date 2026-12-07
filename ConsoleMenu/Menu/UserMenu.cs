@@ -91,13 +91,13 @@ namespace ConsoleMenu.Menu
                                 Console.WriteLine(thisMemberType);
                             }
                             MemberType updatedMemberType = (MemberType)Convert.ToInt32(Console.ReadLine());
-                            Console.WriteLine("Enter new name:");
+                            Console.WriteLine("Enter new name (ENTER to skip):");
                             string? updatedName = Console.ReadLine();
-                            Console.WriteLine("Enter new phone number:");
+                            Console.WriteLine("Enter new phone number (ENTER to skip):");
                             string? updatedPhone = Console.ReadLine();
-                            Console.WriteLine("Enter new email:");
+                            Console.WriteLine("Enter new email (ENTER to skip):");
                             string? updatedEmail = Console.ReadLine();
-                            Console.WriteLine("Enter new address:");
+                            Console.WriteLine("Enter new address (ENTER to skip):");
                             string? updatedAddress = Console.ReadLine();
                             _memberRepository.UpdateMember(oldPhone, updatedMemberType, updatedName, updatedPhone, updatedEmail, updatedAddress);
                             break;
