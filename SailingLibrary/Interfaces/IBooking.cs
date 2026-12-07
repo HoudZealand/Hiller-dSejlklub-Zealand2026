@@ -11,7 +11,7 @@ namespace SailingLibrary.Interfaces
         DateTime StartDate { get; }
         DateTime EndDate { get; }
         string? Destination { get; }
-        Boat TheBoat { get; }
+        IBoat TheBoat { get; }
         #endregion Properties
 
         #region Methods

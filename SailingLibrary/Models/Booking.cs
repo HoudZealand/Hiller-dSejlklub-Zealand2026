@@ -11,18 +11,18 @@ namespace SailingLibrary.Models
         public DateTime StartDate { get; private set; }
         public DateTime EndDate { get; private set; }
         public string? Destination { get; private set; }
-        public Boat TheBoat { get; private set; }
+        public IBoat TheBoat { get; private set; }
         #endregion Properties
 
         #region Constructor
-        public Booking(Boat boat, int startDay, int startMonth, int startYear, int endDay, int endMonth, int endYear)
+        public Booking(IBoat boat, int startDay, int startMonth, int startYear, int endDay, int endMonth, int endYear)
         {
             if (boat.IsBooked)
             {
                 throw new ArgumentException("Boat has already been booked");
             }
-            StartDate = new(startYear, startMonth, startDay);
-            EndDate = new(endYear, endMonth, endDay);
+            StartDate = new DateTime(startYear, startMonth, startDay);
+            EndDate = new DateTime(endYear, endMonth, endDay);
             TheBoat = boat;
             TheBoat.ToggleBooked();
         }

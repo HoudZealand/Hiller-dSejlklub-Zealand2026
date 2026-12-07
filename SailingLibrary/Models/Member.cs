@@ -54,7 +54,7 @@ namespace SailingLibrary.Models
             TheMemberType = memberType;
         }
 
-        public void BookBoat(Boat boat, int startDay, int startMonth, int startYear, int endDay, int endMonth, int endYear)
+        public void BookBoat(IBoat boat, int startDay, int startMonth, int startYear, int endDay, int endMonth, int endYear)
         {
             if (TheBooking != null) 
             {

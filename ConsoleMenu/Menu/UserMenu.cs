@@ -569,18 +569,75 @@ namespace ConsoleMenu.Menu
                     case "17":
                         {
                             // Book boat
+                            // View list of members
+                            Console.WriteLine("Choice 17");
+                            foreach (IMember member in _memberRepository.GetAll())
+                            {
+                                Console.Write(member.Name + " ");
+                                Console.WriteLine(member.Phone);
+                            }
+                            Console.WriteLine("Enter name of member that will book:");
+                            string bookingMember = Console.ReadLine();
                             // View list of all boats
-                            // Enter name of boat
+                            Console.WriteLine("Enter name of boat to book:");
+                            foreach (IBoat boat in _boatRepository.GetAll())
+                            {
+                                Console.Write(boat.Name + "; ");
+                                Console.WriteLine("Is booked:" + boat.IsBooked);
+                            }
+                            IBoat bookedBoat = _boatRepository.GetBoatByName(Console.ReadLine());
                             // Enter start date
+                            Console.WriteLine("Enter start date in dd-mm-yyyy format:");
+                            string[] fullDate = Console.ReadLine().Split('-');
+                            int startYear, startMonth, startDay;
+                            try
+                            {
+                                startYear = int.Parse(fullDate[2]);
+                                startMonth = int.Parse(fullDate[1]);
+                                startDay = int.Parse(fullDate[0]);
+                            }
+                            catch (Exception e)
+                            {
+                                Console.WriteLine(e.StackTrace);
+                                Console.ReadLine();
+                                break;
+                            }
                             // Enter end date
+                            Console.WriteLine("Enter end date in dd-mm-yyyy format:");
+                            string[] fullEndDate = Console.ReadLine().Split('-');
+                            int endYear, endMonth, endDay;
+                            try
+                            {
+                                endYear = int.Parse(fullDate[2]);
+                                endMonth = int.Parse(fullDate[1]);
+                                endDay = int.Parse(fullDate[0]);
+                            }
+                            catch (Exception e)
+                            {
+                                Console.WriteLine(e.StackTrace);
+                                Console.ReadLine();
+                                break;
+                            }
                             // Ask if willing to enter destination
+
                             // Enter destination (if willing)
+                            // Create the booking
+                            _memberRepository.GetMemberByName(bookingMember).BookBoat(bookedBoat, startDay, startMonth, startYear, endDay, endMonth, endYear);
+                            Console.ReadKey();
                             break;
                         }
                     case "18":
                         {
                             // View active bookings
                             // Show all boats that have IsBooked = true
+                            foreach (var boat in _boatRepository.GetAll())
+                            {
+                                if (boat.IsBooked)
+                                {
+                                    Console.WriteLine(boat);
+                                }
+                            }
+                            Console.ReadKey();
                             break;
                         }
                     case "19":

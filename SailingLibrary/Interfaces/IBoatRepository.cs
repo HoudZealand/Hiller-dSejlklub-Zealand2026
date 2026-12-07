@@ -13,6 +13,7 @@ namespace SailingLibrary.Interfaces
         void UpdateBoat(int ID, BoatType boatType, string? name, string? model);
         List<IBoat> GetAll();
         List<IBoat> GetBoatsByType(BoatType boatType);
+        IBoat GetBoatByName(string name);
         void PrintAll();
         string ToString();
     }
