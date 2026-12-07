@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace ConsoleMenu.Controllers.Members
+namespace ConsoleMenu.Controllers.Boats
 {
     public class AddBoatController
     {

@@ -1,4 +1,5 @@
-﻿using ConsoleMenu.Controllers.Members;
+﻿using ConsoleMenu.Controllers.Boats;
+using ConsoleMenu.Controllers.Members;
 using SailingLibrary.Data;
 using SailingLibrary.Interfaces;
 using SailingLibrary.Models;
