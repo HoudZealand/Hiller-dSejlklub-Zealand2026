@@ -35,11 +35,11 @@ namespace SailingLibrary.Services
             }
             if (email != null || email.Length > 0)
             {
-                _members[oldPhone].ChangePhone(phone);
+                _members[oldPhone].ChangePhone(email);
             }
             if (address != null || address.Length > 0)
             {
-                _members[oldPhone].ChangeEmail(email);
+                _members[oldPhone].ChangeEmail(address);
             }
             if (_members[oldPhone].TheMemberType != memberType)
             {
