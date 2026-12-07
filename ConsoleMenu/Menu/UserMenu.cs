@@ -29,6 +29,11 @@ namespace ConsoleMenu.Menu
                                                 "14. Add Blog Post\n\t" +
                                                 "15. Edit Blog Post\n\t" +
                                                 "16. Remove Blog Post\n\t" +
+                                                "17. Book A Boat\n\t" +
+                                                "18. View Active Bookings\n\t" +
+                                                "19. End Booking\n\t" +
+                                                "20. View Member Statistics\n\t" +
+                                                "21. View Boat Statistics\n\t" +
                                                 "99. Add MockData to Repositories\n\t" +
                                                 "Q. Afslut\n\n\t" +
                                                 "Indtast valg:";
@@ -471,6 +476,43 @@ namespace ConsoleMenu.Menu
                         {
                             // remove blogpost
 
+                            break;
+                        }
+                    case "17":
+                        {
+                            // Book boat
+                            // View list of all boats
+                            // Enter name of boat
+                            // Enter start date
+                            // Enter end date
+                            // Ask if willing to enter destination
+                            // Enter destination (if willing)
+                            break;
+                        }
+                    case "18":
+                        {
+                            // View active bookings
+                            // Show all boats that have IsBooked = true
+                            break;
+                        }
+                    case "19":
+                        {
+                            // End booking
+                            // Show all members that have an active booking
+                            // Enter name/phone number to select member
+                            // End the booking
+                            break;
+                        }
+                    case "20":
+                        {
+                            // View member statistics
+                            // Show the amount of bookings a member has made next to their name
+                            break;
+                        }
+                    case "21":
+                        {
+                            // View boat statistics
+                            // Show the amount of bookings a boat had next to its name
                             break;
                         }
                     case "99":

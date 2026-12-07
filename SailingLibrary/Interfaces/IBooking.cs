@@ -7,12 +7,17 @@ namespace SailingLibrary.Interfaces
 {
     public interface IBooking
     {
+        #region Properties
         DateTime StartDate { get; }
         DateTime EndDate { get; }
-        string Destination { get; }
+        string? Destination { get; }
         Boat TheBoat { get; }
+        #endregion Properties
+
+        #region Methods
         //void StartBooking();
         void SetDestination(string destination);
         void EndBooking();
+        #endregion Methods
     }
 }

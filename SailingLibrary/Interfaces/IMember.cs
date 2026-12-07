@@ -13,7 +13,7 @@ namespace SailingLibrary.Interfaces
         string Phone { get; }
         string Email { get; }
         string Address { get; }
-        Booking TheBooking { get; }
+        Booking? TheBooking { get; }
         int BookingCount { get; }
         MemberType TheMemberType { get; }
         #endregion Properties

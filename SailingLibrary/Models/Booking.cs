@@ -7,10 +7,14 @@ namespace SailingLibrary.Models
 {
     public class Booking:IBooking
     {
+        #region Properties
         public DateTime StartDate { get; private set; }
         public DateTime EndDate { get; private set; }
-        public string Destination { get; private set; }
+        public string? Destination { get; private set; }
         public Boat TheBoat { get; private set; }
+        #endregion Properties
+
+        #region Constructor
         public Booking(Boat boat, int startDay, int startMonth, int startYear, int endDay, int endMonth, int endYear)
         {
             if (boat.IsBooked)
@@ -22,7 +26,9 @@ namespace SailingLibrary.Models
             TheBoat = boat;
             TheBoat.ToggleBooked();
         }
+        #endregion Constructor
 
+        #region Methods
         /*public void StartBooking()
         {
             StartDate = DateTime.Now;
@@ -37,5 +43,6 @@ namespace SailingLibrary.Models
         {
             TheBoat.ToggleBooked();
         }
+        #endregion Methods
     }
 }

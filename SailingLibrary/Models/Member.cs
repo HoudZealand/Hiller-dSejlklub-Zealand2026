@@ -13,7 +13,7 @@ namespace SailingLibrary.Models
         public string Email { get; private set; }
         public string Address { get; private set; }
         public int BookingCount { get; private set; }
-        public Booking TheBooking { get; private set; }
+        public Booking? TheBooking { get; private set; }
         public MemberType TheMemberType { get; private set; }
         #endregion Properties
 
