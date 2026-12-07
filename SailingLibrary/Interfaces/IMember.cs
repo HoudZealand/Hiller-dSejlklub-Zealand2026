@@ -13,7 +13,8 @@ namespace SailingLibrary.Interfaces
         string Phone { get; }
         string Email { get; }
         string Address { get; }
-
+        Booking TheBooking { get; }
+        int BookingCount { get; }
         MemberType TheMemberType { get; }
         #endregion Properties
 
@@ -23,6 +24,8 @@ namespace SailingLibrary.Interfaces
         void ChangeEmail(string email);
         void ChangeAddress(string address);
         void ChangeMemberType(MemberType memberType);
+        void BookBoat(Boat boat, int startDay, int startMonth, int startYear, int endDay, int endMonth, int endYear);
+        void EndBooking();
         string AdminToString();
         #endregion Methods
     }

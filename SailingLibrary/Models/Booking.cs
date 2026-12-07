@@ -1,0 +1,41 @@
+﻿using SailingLibrary.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace SailingLibrary.Models
+{
+    public class Booking:IBooking
+    {
+        public DateTime StartDate { get; private set; }
+        public DateTime EndDate { get; private set; }
+        public string Destination { get; private set; }
+        public Boat TheBoat { get; private set; }
+        public Booking(Boat boat, int startDay, int startMonth, int startYear, int endDay, int endMonth, int endYear)
+        {
+            if (boat.IsBooked)
+            {
+                throw new ArgumentException("Boat has already been booked");
+            }
+            StartDate = new(startYear, startMonth, startDay);
+            EndDate = new(endYear, endMonth, endDay);
+            TheBoat = boat;
+            TheBoat.ToggleBooked();
+        }
+
+        /*public void StartBooking()
+        {
+            StartDate = DateTime.Now;
+        }*/
+
+        public void SetDestination(string destination)
+        {
+            Destination = destination;
+        }
+
+        public void EndBooking()
+        {
+            TheBoat.ToggleBooked();
+        }
+    }
+}
