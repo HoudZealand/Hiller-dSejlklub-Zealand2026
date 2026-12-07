@@ -12,6 +12,8 @@ namespace SailingLibrary.Models
         public string Phone { get; private set; }
         public string Email { get; private set; }
         public string Address { get; private set; }
+        public int BookingCount { get; private set; }
+        public Booking TheBooking { get; private set; }
         public MemberType TheMemberType { get; private set; }
         #endregion Properties
 
@@ -52,6 +54,23 @@ namespace SailingLibrary.Models
             TheMemberType = memberType;
         }
 
+        public void BookBoat(Boat boat, int startDay, int startMonth, int startYear, int endDay, int endMonth, int endYear)
+        {
+            if (TheBooking != null) 
+            {
+                throw new ArgumentException("Member already has a boat booked");
+            }
+            TheBooking = new(boat, startDay, startMonth, startYear, endDay, endMonth, endYear);
+            BookingCount++;
+        }
+
+        public void EndBooking()
+        {
+            if (TheBooking != null)
+            {
+                TheBooking.EndBooking();
+            }
+        }
         public override string ToString()
         {
             return $"Name: {Name}; Member Type: {TheMemberType}";

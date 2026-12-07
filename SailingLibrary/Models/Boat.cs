@@ -18,6 +18,7 @@ namespace SailingLibrary.Models
         public string Model { get; private set; }
 
         public BoatType TheBoatType { get; private set; }
+        public bool IsBooked { get; private set; }
         public Boat(string name, string model, BoatType theBoatType)
         {
             Name = name;
@@ -40,6 +41,15 @@ namespace SailingLibrary.Models
         public void ChangeBoatType(BoatType boatType)
         {
             TheBoatType = boatType;
+        }
+
+        public void ToggleBooked()
+        {
+            if (IsBooked)
+            {
+                IsBooked = false;
+            }
+            else { IsBooked = true; }
         }
 
         public override string ToString()
