@@ -245,7 +245,15 @@ namespace ConsoleMenu.Menu
                                 Console.ReadLine();
                                 break;
                             }
-                            _eventRepository.RemoveEvent(selectedInt);
+                            try
+                            {
+                                _eventRepository.RemoveEvent(selectedInt);
+                            }
+                            catch (ArgumentException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                            }
 
                             break;
                         }
