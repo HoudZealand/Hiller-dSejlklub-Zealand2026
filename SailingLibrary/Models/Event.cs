@@ -10,7 +10,6 @@ namespace SailingLibrary.Models
         private static int globalID;
         private static int NewID { get { return ++globalID; } }
         public int ID { get; }
-
         public string Info { get; set; }
         public IMember Creator { get; }
         public DateTime StartDate { get; set; }

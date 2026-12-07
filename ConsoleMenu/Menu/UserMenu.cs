@@ -26,6 +26,9 @@ namespace ConsoleMenu.Menu
                                                 "11. Update boat\n\t" + 
                                                 "12. Remove boat\n\t" +
                                                 "13. See all boats\n\t" +
+                                                "14. Add Blog Post\n\t" +
+                                                "15. Edit Blog Post\n\t" +
+                                                "16. Remove Blog Post\n\t" +
                                                 "99. Add MockData to Repositories\n\t" +
                                                 "Q. Afslut\n\n\t" +
                                                 "Indtast valg:";
@@ -450,6 +453,24 @@ namespace ConsoleMenu.Menu
                             Console.WriteLine("Choice 13");
                             _boatRepository.PrintAll();
                             Console.ReadKey();
+                            break;
+                        }
+                    case "14":
+                        {
+                            // add blogpost
+
+                            break;
+                        }
+                    case "15":
+                        {
+                            // edit blogpost
+
+                            break;
+                        }
+                    case "16":
+                        {
+                            // remove blogpost
+
                             break;
                         }
                     case "99":
