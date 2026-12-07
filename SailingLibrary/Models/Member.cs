@@ -7,12 +7,15 @@ namespace SailingLibrary.Models
 {
     public class Member:IMember
     {
+        #region Properties
         public string Name { get; private set; }
         public string Phone { get; private set; }
         public string Email { get; private set; }
         public string Address { get; private set; }
         public MemberType TheMemberType { get; private set; }
+        #endregion Properties
 
+        #region Constructor
         public Member(string name, string phone, string email, string address, MemberType memberType)
         {
             Name = name;
@@ -21,7 +24,9 @@ namespace SailingLibrary.Models
             Address = address;
             TheMemberType = memberType;
         }
+        #endregion Constructor
 
+        #region Methods
         public void ChangeName(string name)
         {
             Name = name;
@@ -55,5 +60,6 @@ namespace SailingLibrary.Models
         {
             return $"Name {Name}; Member Type: {TheMemberType}; Phone: {Phone}; Email: {Email}; Address: {Address}";
         }
+        #endregion Methods
     }
 }

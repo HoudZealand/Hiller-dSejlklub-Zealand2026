@@ -8,17 +8,22 @@ namespace SailingLibrary.Interfaces
 {
     public interface IMember
     {
+        #region Properties
         string Name { get; }
         string Phone { get; }
         string Email { get; }
         string Address { get; }
 
         MemberType TheMemberType { get; }
+        #endregion Properties
+
+        #region Methods
         void ChangeName(string name);
         void ChangePhone(string phone);
         void ChangeEmail(string email);
         void ChangeAddress(string address);
         void ChangeMemberType(MemberType memberType);
         string AdminToString();
+        #endregion Methods
     }
 }
