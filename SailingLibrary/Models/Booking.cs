@@ -9,8 +9,8 @@ namespace SailingLibrary.Models
     {
         public DateTime StartDate { get; private set; }
         public DateTime EndDate { get; private set; }
+        public string Destination { get; private set; }
         public Boat TheBoat { get; private set; }
-
         public Booking(Boat boat, int startDay, int startMonth, int startYear, int endDay, int endMonth, int endYear)
         {
             if (boat.IsBooked)
@@ -27,6 +27,11 @@ namespace SailingLibrary.Models
         {
             StartDate = DateTime.Now;
         }*/
+
+        public void SetDestination(string destination)
+        {
+            Destination = destination;
+        }
 
         public void EndBooking()
         {

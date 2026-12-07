@@ -54,7 +54,7 @@ namespace SailingLibrary.Models
 
         public override string ToString()
         {
-            return $"Name: {Name}; Model: {Model}; Boat Type: {TheBoatType}";
+            return $"Name: {Name}; Model: {Model}; Boat Type: {TheBoatType}; Is booked: {IsBooked}";
         }
     }
 }

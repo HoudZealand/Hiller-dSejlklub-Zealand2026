@@ -9,8 +9,10 @@ namespace SailingLibrary.Interfaces
     {
         DateTime StartDate { get; }
         DateTime EndDate { get; }
+        string Destination { get; }
         Boat TheBoat { get; }
         //void StartBooking();
+        void SetDestination(string destination);
         void EndBooking();
     }
 }
