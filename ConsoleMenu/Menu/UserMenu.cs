@@ -113,8 +113,18 @@ namespace ConsoleMenu.Menu
                                 Console.WriteLine(member.Phone);
                             }
                             string removingPhone = Console.ReadLine();
-                            _memberRepository.RemoveMember(removingPhone);
-                            Console.WriteLine("Member removed");
+                            try
+                            {
+                                _memberRepository.RemoveMember(removingPhone);
+                            }
+                            catch (KeyNotFoundException knfe)
+                            {
+                                Console.WriteLine("Invalid phone number: " + knfe.Message);
+                            }
+                            catch (Exception e)
+                            {
+                                Console.WriteLine(e.Message);
+                            }
                             Console.ReadKey();
                             break;
                         }

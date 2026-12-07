@@ -24,6 +24,10 @@ namespace SailingLibrary.Services
 
         public void RemoveMember(string phone)
         {
+            if (_members[phone] == null)
+            {
+                throw new KeyNotFoundException("Member with this phone number does not exist");
+            }
             _members.Remove(phone);
         }
 
