@@ -20,6 +20,11 @@ namespace SailingLibrary.Services
         {
             return _blogPosts.Values.ToList();
         }
+        public IBlogPost GetByID(int id)
+        {
+            if(!_blogPosts.ContainsKey(id)) throw new ArgumentException("Post doesn't exist!");
+            return _blogPosts[id];
+        }
 
         public void PrintAll()
         {
@@ -30,16 +35,15 @@ namespace SailingLibrary.Services
             }
         }
 
-        public void RemovePost(IBlogPost post)
-        {
-            if (!_blogPosts.ContainsKey(post.ID)) throw new ArgumentException("Post does not exist!");
-            _blogPosts.Remove(post.ID);
-        }
-
-        public void UpdatePost(int id, DateTime creationDate, string info)
+        public void RemovePost(int id)
         {
             if (!_blogPosts.ContainsKey(id)) throw new ArgumentException("Post does not exist!");
-            _blogPosts[id].CreationDate = creationDate;
+            _blogPosts.Remove(id);
+        }
+
+        public void UpdatePost(int id, string info)
+        {
+            if (!_blogPosts.ContainsKey(id)) throw new ArgumentException("Post does not exist!");
             _blogPosts[id].Info = info;
         }
 

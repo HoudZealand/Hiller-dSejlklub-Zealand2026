@@ -9,10 +9,11 @@ namespace SailingLibrary.Interfaces
         public int Count { get; }
 
         public void AddPost(IBlogPost post);
-        public void RemovePost(IBlogPost post);
-        public void UpdatePost(int id, DateTime creationDate, string info);
+        public void RemovePost(int id);
+        public void UpdatePost(int id, string info);
         public void PrintAll();
         public List<IBlogPost> GetAll();
+        public IBlogPost GetByID(int id);
         public string ToString();
 
     }
