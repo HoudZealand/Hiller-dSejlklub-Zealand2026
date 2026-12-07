@@ -571,11 +571,8 @@ namespace ConsoleMenu.Menu
                             // Book boat
                             // View list of members
                             Console.WriteLine("Choice 17");
-                            foreach (IMember member in _memberRepository.GetAll())
-                            {
-                                Console.Write(member.Name + " ");
-                                Console.WriteLine(member.Phone);
-                            }
+                            _memberRepository.PrintAll();
+                            Console.WriteLine();
                             Console.WriteLine("Enter name of member that will book:");
                             string bookingMember = Console.ReadLine();
                             // View list of all boats
@@ -585,7 +582,7 @@ namespace ConsoleMenu.Menu
                                 Console.Write(boat.Name + "; ");
                                 Console.WriteLine("Is booked:" + boat.IsBooked);
                             }
-                            IBoat bookedBoat = _boatRepository.GetBoatByName(Console.ReadLine());
+                            string bookedBoat = Console.ReadLine();
                             // Enter start date
                             Console.WriteLine("Enter start date in dd-mm-yyyy format:");
                             string[] fullDate = Console.ReadLine().Split('-');
@@ -608,9 +605,9 @@ namespace ConsoleMenu.Menu
                             int endYear, endMonth, endDay;
                             try
                             {
-                                endYear = int.Parse(fullDate[2]);
-                                endMonth = int.Parse(fullDate[1]);
-                                endDay = int.Parse(fullDate[0]);
+                                endYear = int.Parse(fullEndDate[2]);
+                                endMonth = int.Parse(fullEndDate[1]);
+                                endDay = int.Parse(fullEndDate[0]);
                             }
                             catch (Exception e)
                             {
@@ -618,46 +615,87 @@ namespace ConsoleMenu.Menu
                                 Console.ReadLine();
                                 break;
                             }
-                            // Ask if willing to enter destination
-
-                            // Enter destination (if willing)
+                            Console.WriteLine();
                             // Create the booking
-                            _memberRepository.GetMemberByName(bookingMember).BookBoat(bookedBoat, startDay, startMonth, startYear, endDay, endMonth, endYear);
-                            Console.ReadKey();
-                            break;
+                            _memberRepository.GetMemberByName(bookingMember).BookBoat(_boatRepository.GetBoatByName(bookedBoat), startDay, startMonth, startYear, endDay, endMonth, endYear);
+                            Console.WriteLine("Booking arranged");
+                            // Ask if willing to enter destination
+                            Console.WriteLine("Would you like to enter destination? y for yes, any other key for no");
+                            string destinationChoice = Console.ReadLine().ToLower();
+                            // Enter destination (if willing)
+                            if (destinationChoice == "y")
+                            {
+                                Console.WriteLine("Enter destination:");
+                                string destination = Console.ReadLine();
+                                _memberRepository.GetMemberByName(bookingMember).TheBooking.SetDestination(destination);
+                                break;
+                            }
+                            else { break; }
                         }
                     case "18":
                         {
                             // View active bookings
+                            Console.WriteLine("Choice 18");
                             // Show all boats that have IsBooked = true
-                            foreach (var boat in _boatRepository.GetAll())
+                            foreach (IMember member in _memberRepository.GetAll())
                             {
-                                if (boat.IsBooked)
+                                if (member.TheBooking != null)
                                 {
-                                    Console.WriteLine(boat);
+                                    Console.WriteLine($"Boat name: {member.TheBooking.TheBoat.Name}; Is booked: {member.TheBooking.TheBoat.IsBooked}; Destination: {member.TheBooking.Destination}; Booked by: {member.Name}");
+                                    Console.ReadKey();
                                 }
                             }
-                            Console.ReadKey();
                             break;
                         }
                     case "19":
                         {
                             // End booking
+                            Console.WriteLine("Choice 19");
                             // Show all members that have an active booking
-                            // Enter name/phone number to select member
+                            foreach (IMember member in _memberRepository.GetAll())
+                            {
+                                if (member.TheBooking != null)
+                                {
+                                    Console.WriteLine($"Name: {member.Name}; Boat: {member.TheBooking.TheBoat}");
+                                }
+                            }
+                            // Enter name to select member
+                            Console.WriteLine("Enter name of member to end the booking for:");
+                            string bookMember = Console.ReadLine();
                             // End the booking
+                            if (_memberRepository.GetMemberByName(bookMember).TheBooking == null)
+                            {
+                                Console.WriteLine("Member named has no booking!");
+                            }
+                            else 
+                            {
+                                _memberRepository.GetMemberByName(bookMember).EndBooking(); 
+                            }
+                            Console.ReadKey();
                             break;
                         }
                     case "20":
                         {
                             // View member statistics
+                            Console.WriteLine("Choice 20");
                             // Show the amount of bookings a member has made next to their name
+                            foreach (IMember member in _memberRepository.GetAll())
+                            {
+                                Console.WriteLine($"Name: {member.Name}; Booking count: {member.BookingCount}");
+                            }
+                            Console.ReadKey();
                             break;
                         }
                     case "21":
                         {
                             // View boat statistics
+                            Console.WriteLine("Choice 21");
                             // Show the amount of bookings a boat had next to its name
+                            foreach (IBoat boat in _boatRepository.GetAll())
+                            {
+                                Console.WriteLine($"Name: {boat.Name}; Booking count: {boat.BookingCount}");
+                            }
+                            Console.ReadKey();
                             break;
                         }
                     case "99":

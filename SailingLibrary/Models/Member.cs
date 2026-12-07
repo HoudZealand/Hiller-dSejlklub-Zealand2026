@@ -69,6 +69,7 @@ namespace SailingLibrary.Models
             if (TheBooking != null)
             {
                 TheBooking.EndBooking();
+                TheBooking = null;
             }
         }
         public override string ToString()
