@@ -27,31 +27,32 @@ namespace ConsoleMenu.Menu
             { MemberType.Member, new List<MemberType>() {MemberType.Member} }
         };
 
-        private List<Tuple<string, MemberType>> _menuOptions = new List<Tuple<string, MemberType>>()
+        private List<(string, MemberType)> _menuOptions = new List<(string, MemberType)>()
         {
-            new Tuple<string,MemberType>("Add Member", MemberType.Admin),
-            new Tuple<string,MemberType>("Update Member", MemberType.Admin),
-            new Tuple<string,MemberType>("Remove Member", MemberType.Admin),
-            new Tuple<string,MemberType>("View All Members", MemberType.Member),
-            new Tuple<string,MemberType>("View All Members (Admin)", MemberType.Admin),
-            new Tuple<string,MemberType>("Create New Event", MemberType.Admin),
-            new Tuple<string,MemberType>("Remove Event", MemberType.Admin),
-            new Tuple<string,MemberType>("View All Events", MemberType.Member),
-            new Tuple<string,MemberType>("Edit Event", MemberType.Admin),
-            new Tuple<string,MemberType>("Add boat", MemberType.Admin),
-            new Tuple<string,MemberType>("Update boat", MemberType.Admin),
-            new Tuple<string,MemberType>("Remove boat", MemberType.Admin),
-            new Tuple<string,MemberType>("See all boats", MemberType.Member),
-            new Tuple<string,MemberType>("Add Blog Post", MemberType.Admin),
-            new Tuple<string,MemberType>("Edit Blog Post", MemberType.Admin),
-            new Tuple<string,MemberType>("Remove Blog Post", MemberType.Admin),
-            new Tuple<string,MemberType>("Book A Boat", MemberType.Member),
-            new Tuple<string,MemberType>("View Active Bookings", MemberType.Member),
-            new Tuple<string,MemberType>("End Booking", MemberType.Member),
-            new Tuple<string,MemberType>("View Member Statistics", MemberType.Admin),
-            new Tuple<string,MemberType>("View Boat Statistics", MemberType.Admin),
-            new Tuple<string,MemberType>("Register For Event", MemberType.Member),
-            new Tuple<string,MemberType>("View All Registered For Event", MemberType.Member)
+            ("Add Member", MemberType.Admin),
+            ("Update Member", MemberType.Admin),
+            ("Remove Member", MemberType.Admin),
+            ("View All Members", MemberType.Member),
+            ("View All Members (Admin)", MemberType.Admin),
+            ("Create New Event", MemberType.Admin),
+            ("Remove Event", MemberType.Admin),
+            ("View All Events", MemberType.Member),
+            ("Edit Event", MemberType.Admin),
+            ("Add boat", MemberType.Admin),
+            ("Update boat", MemberType.Admin),
+            ("Remove boat", MemberType.Admin),
+            ("See all boats", MemberType.Member),
+            ("Add Blog Post", MemberType.Admin),
+            ("Edit Blog Post", MemberType.Admin),
+            ("Remove Blog Post", MemberType.Admin),
+            ("Book A Boat", MemberType.Member),
+            ("View Active Bookings", MemberType.Member),
+            ("End Booking", MemberType.Member),
+            ("View Member Statistics", MemberType.Admin),
+            ("View Boat Statistics", MemberType.Admin),
+            ("Register For Event", MemberType.Member),
+            ("View All Registered For Event", MemberType.Member),
+            ("hi!", MemberType.Member)
         };
         Dictionary<int, int> _activeMenu;
         private string _choices;
