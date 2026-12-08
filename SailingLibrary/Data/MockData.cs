@@ -50,7 +50,7 @@ namespace SailingLibrary.Data
 
         public static void AddToRepository(IMemberRepository repo)
         {
-            if (_memberData.Count == 0) CreateData();
+            /*if (_memberData.Count == 0)*/ CreateData();
             foreach (IMember m in _memberData)
             {
                 repo.AddMember(m);

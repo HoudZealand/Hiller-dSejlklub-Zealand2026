@@ -7,7 +7,11 @@ namespace SailingLibrary.Interfaces
 {
     public interface IMemberRepository
     {
+        #region Properties
         int Count { get; }
+        #endregion Properties
+
+        #region Methods
         void AddMember(IMember member);
         void RemoveMember(string phone);
         void UpdateMember(string oldPhone, MemberType memberType, string? name, string? phone, string? email, string? address);
@@ -15,6 +19,6 @@ namespace SailingLibrary.Interfaces
         List<IMember> GetAllByType(MemberType memberType);
         void PrintAll();
         void AdminPrintAll();
-
+        #endregion Methods
     }
 }

@@ -36,6 +36,15 @@ namespace SailingLibrary.Services
             return returnList;
         }
 
+        public IBoat GetBoatByName(string name)
+        {
+            foreach (IBoat b in _boats.Values)
+            {
+                if (b.Name == name) return b;
+            }
+            throw new ArgumentException("Boat does not exist!");
+        }
+
         public void PrintAll()
         {
             

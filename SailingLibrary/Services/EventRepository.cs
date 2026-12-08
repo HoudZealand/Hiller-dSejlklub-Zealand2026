@@ -1,4 +1,5 @@
 ﻿using SailingLibrary.Interfaces;
+using SailingLibrary.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -34,6 +35,18 @@ namespace SailingLibrary.Services
             if (info != null) _events[id].Info = info;
             if (startDate != null) _events[id].StartDate = (DateTime) startDate;
             if (endDate != null) _events[id].EndDate = (DateTime) endDate;
+        }
+
+        public void RegisterForEvent(int id, bool registered, int noOfPeople, IMember member, string? comment)
+        {
+            if (!_events.ContainsKey(id)) throw new ArgumentException("Event doesn't exist!");
+            _events[id].Registrations.Add(new Registration(registered, noOfPeople, comment, member));
+        }
+
+        public void ViewAllRegistered(int id)
+        {
+            if (!_events.ContainsKey(id)) throw new ArgumentException("Event doesn't exist!");
+            _events[id].PrintAllRegistered();
         }
 
         public List<IEvent> GetAll()

@@ -18,6 +18,8 @@ namespace SailingLibrary.Models
         public string Model { get; private set; }
 
         public BoatType TheBoatType { get; private set; }
+        public bool IsBooked { get; private set; }
+        public int BookingCount { get; private set; }
         public Boat(string name, string model, BoatType theBoatType)
         {
             Name = name;
@@ -42,9 +44,18 @@ namespace SailingLibrary.Models
             TheBoatType = boatType;
         }
 
+        public void ToggleBooked()
+        {
+            if (IsBooked)
+            {
+                IsBooked = false;
+            }
+            else { IsBooked = true; BookingCount++; }
+        }
+
         public override string ToString()
         {
-            return $"Name: {Name}; Model: {Model}; Boat Type: {TheBoatType}";
+            return $"Name: {Name}; Model: {Model}; Boat Type: {TheBoatType}; Is booked: {IsBooked}";
         }
     }
 }

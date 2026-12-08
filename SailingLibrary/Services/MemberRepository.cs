@@ -9,14 +9,22 @@ namespace SailingLibrary.Services
 {
     public class MemberRepository:IMemberRepository
     {
+        #region Instance fields
         private Dictionary<string, IMember> _members;
-        public int Count { get { return _members.Count; } }
+        #endregion Instance fields
 
+        #region Properties
+        public int Count { get { return _members.Count; } }
+        #endregion Properties
+
+        #region Constructor
         public MemberRepository()
         {
             _members = new();
         }
+        #endregion Constructor
 
+        #region Methods
         public void AddMember(IMember member)
         {
             _members.Add(member.Phone, member);
@@ -100,5 +108,6 @@ namespace SailingLibrary.Services
                 Console.WriteLine(member.AdminToString());
             }
         }
+        #endregion Methods
     }
 }

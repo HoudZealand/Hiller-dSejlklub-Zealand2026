@@ -1,9 +1,12 @@
-﻿using ConsoleMenu.Controllers.Members;
+﻿using ConsoleMenu.Controllers.Boats;
+using ConsoleMenu.Controllers.Members;
 using SailingLibrary.Data;
 using SailingLibrary.Interfaces;
 using SailingLibrary.Models;
 using SailingLibrary.Services;
 using System.Globalization;
+using System.Reflection.Metadata;
+using System.Runtime.InteropServices;
 
 namespace ConsoleMenu.Menu
 {
@@ -12,6 +15,7 @@ namespace ConsoleMenu.Menu
         private MemberRepository _memberRepository = new();
         private EventRepository _eventRepository = new();
         private BoatRepository _boatRepository = new();
+        private BlogPostRepository _blogPostRepository = new();
 
         private static string mainMenuChoices = "\t1. Add Member\n\t" +
                                                 "2. Update Member\n\t" +
@@ -26,6 +30,16 @@ namespace ConsoleMenu.Menu
                                                 "11. Update boat\n\t" + 
                                                 "12. Remove boat\n\t" +
                                                 "13. See all boats\n\t" +
+                                                "14. Add Blog Post\n\t" +
+                                                "15. Edit Blog Post\n\t" +
+                                                "16. Remove Blog Post\n\t" +
+                                                "17. Book A Boat\n\t" +
+                                                "18. View Active Bookings\n\t" +
+                                                "19. End Booking\n\t" +
+                                                "20. View Member Statistics\n\t" +
+                                                "21. View Boat Statistics\n\t" +
+                                                "22. Register For Event\n\t" +
+                                                "23. View All Registered For Event\n\t" +
                                                 "99. Add MockData to Repositories\n\t" +
                                                 "Q. Afslut\n\n\t" +
                                                 "Indtast valg:";
@@ -147,6 +161,7 @@ namespace ConsoleMenu.Menu
                     case "6":
                         {
                             // Add Event
+                            Console.WriteLine("Choice 6");
                             Console.WriteLine("Enter event info");
                             string info = Console.ReadLine();
                             if(info == null)
@@ -225,6 +240,7 @@ namespace ConsoleMenu.Menu
                     case "7":
                         {
                             // Remove Event
+                            Console.WriteLine("Choice 7");
                             _eventRepository.PrintAll();
                             if (_eventRepository.Count == 0) Console.WriteLine("nothing here :(");
                             Console.WriteLine("Select event by ID");
@@ -260,6 +276,7 @@ namespace ConsoleMenu.Menu
                     case "8":
                         {
                             // Show All Events
+                            Console.WriteLine("Choice 8");
                             _eventRepository.PrintAll();
                             if(_eventRepository.Count == 0) Console.WriteLine("nothing here :(");
                             Console.ReadLine();
@@ -269,6 +286,7 @@ namespace ConsoleMenu.Menu
                     case "9":
                         {
                             // Edit event
+                            Console.WriteLine("Choice 9");
                             _eventRepository.PrintAll();
                             if (_eventRepository.Count == 0) Console.WriteLine("nothing here :(");
                             Console.WriteLine("Select event by ID");
@@ -450,6 +468,344 @@ namespace ConsoleMenu.Menu
                             Console.WriteLine("Choice 13");
                             _boatRepository.PrintAll();
                             Console.ReadKey();
+                            break;
+                        }
+                    case "14":
+                        {
+                            // add blogpost
+                            Console.WriteLine("Choice 14");
+                            DateTime creationDate = DateTime.Today;
+
+                            Console.WriteLine("Enter post creator by name");
+                            _memberRepository.PrintAll();
+                            IMember creator;
+                            try
+                            {
+                                creator = _memberRepository.GetMemberByName(Console.ReadLine());
+                            }
+                            catch (ArgumentException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            Console.WriteLine("Enter post info");
+                            string info = Console.ReadLine();
+                            while(info == "")
+                            {
+                                Console.WriteLine("Enter post info");
+                                info = Console.ReadLine();
+                            }
+
+                            _blogPostRepository.AddPost(new BlogPost(creationDate, creator, info));
+
+                            break;
+                        }
+                    case "15":
+                        {
+                            // edit blogpost
+                            Console.WriteLine("Choice 15");
+                            Console.WriteLine("Select blog post by ID");
+                            try {
+                                _blogPostRepository.PrintAll();
+                            }
+                            catch (NullReferenceException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                                break;
+                            }
+                            int id;
+                            while(!int.TryParse(Console.ReadLine(), out id))
+                            {
+                                Console.WriteLine("Please enter a valid ID");
+                            }
+                            try
+                            {
+                                _blogPostRepository.GetByID(id);
+                            }
+                            catch (ArgumentException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            Console.WriteLine("Enter edited info:");
+                            Console.WriteLine(_blogPostRepository.GetByID(id).Info);
+
+                            string info = Console.ReadLine();
+
+                            _blogPostRepository.UpdatePost(id, info);
+
+                            break;
+                        }
+                    case "16":
+                        {
+                            // remove blogpost
+                            Console.WriteLine("Choice 16");
+                            Console.WriteLine("Select blog post by ID");
+                            try
+                            {
+                                _blogPostRepository.PrintAll();
+                            }
+                            catch (NullReferenceException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                                break;
+                            }
+                            int id;
+                            while (!int.TryParse(Console.ReadLine(), out id))
+                            {
+                                Console.WriteLine("Please enter a valid ID");
+                            }
+                            try
+                            {
+                                _blogPostRepository.RemovePost(id);
+                            }
+                            catch (ArgumentException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                            }
+
+                            break;
+                        }
+                    case "17":
+                        {
+                            // Book boat
+                            // View list of members
+                            Console.WriteLine("Choice 17");
+                            _memberRepository.PrintAll();
+                            Console.WriteLine();
+                            Console.WriteLine("Enter name of member that will book:");
+                            string bookingMember = Console.ReadLine();
+                            // View list of all boats
+                            Console.WriteLine("Enter name of boat to book:");
+                            foreach (IBoat boat in _boatRepository.GetAll())
+                            {
+                                Console.Write(boat.Name + "; ");
+                                Console.WriteLine("Is booked:" + boat.IsBooked);
+                            }
+                            string bookedBoat = Console.ReadLine();
+                            // Enter start date
+                            Console.WriteLine("Enter start date in dd-mm-yyyy format:");
+                            string[] fullDate = Console.ReadLine().Split('-');
+                            int startYear, startMonth, startDay;
+                            try
+                            {
+                                startYear = int.Parse(fullDate[2]);
+                                startMonth = int.Parse(fullDate[1]);
+                                startDay = int.Parse(fullDate[0]);
+                            }
+                            catch (Exception e)
+                            {
+                                Console.WriteLine(e.StackTrace);
+                                Console.ReadLine();
+                                break;
+                            }
+                            // Enter end date
+                            Console.WriteLine("Enter end date in dd-mm-yyyy format:");
+                            string[] fullEndDate = Console.ReadLine().Split('-');
+                            int endYear, endMonth, endDay;
+                            try
+                            {
+                                endYear = int.Parse(fullEndDate[2]);
+                                endMonth = int.Parse(fullEndDate[1]);
+                                endDay = int.Parse(fullEndDate[0]);
+                            }
+                            catch (Exception e)
+                            {
+                                Console.WriteLine(e.StackTrace);
+                                Console.ReadLine();
+                                break;
+                            }
+                            Console.WriteLine();
+                            // Create the booking
+                            _memberRepository.GetMemberByName(bookingMember).BookBoat(_boatRepository.GetBoatByName(bookedBoat), startDay, startMonth, startYear, endDay, endMonth, endYear);
+                            Console.WriteLine("Booking arranged");
+                            // Ask if willing to enter destination
+                            Console.WriteLine("Would you like to enter destination? y for yes, any other key for no");
+                            string destinationChoice = Console.ReadLine().ToLower();
+                            // Enter destination (if willing)
+                            if (destinationChoice == "y")
+                            {
+                                Console.WriteLine("Enter destination:");
+                                string destination = Console.ReadLine();
+                                _memberRepository.GetMemberByName(bookingMember).TheBooking.SetDestination(destination);
+                                break;
+                            }
+                            else { break; }
+                        }
+                    case "18":
+                        {
+                            // View active bookings
+                            Console.WriteLine("Choice 18");
+                            // Show all boats that have IsBooked = true
+                            foreach (IMember member in _memberRepository.GetAll())
+                            {
+                                if (member.TheBooking != null)
+                                {
+                                    Console.WriteLine($"Boat name: {member.TheBooking.TheBoat.Name}; Is booked: {member.TheBooking.TheBoat.IsBooked}; Destination: {member.TheBooking.Destination}; Booked by: {member.Name}");
+                                    Console.ReadKey();
+                                }
+                            }
+                            break;
+                        }
+                    case "19":
+                        {
+                            // End booking
+                            Console.WriteLine("Choice 19");
+                            // Show all members that have an active booking
+                            foreach (IMember member in _memberRepository.GetAll())
+                            {
+                                if (member.TheBooking != null)
+                                {
+                                    Console.WriteLine($"Name: {member.Name}; Boat: {member.TheBooking.TheBoat}");
+                                }
+                            }
+                            // Enter name to select member
+                            Console.WriteLine("Enter name of member to end the booking for:");
+                            string bookMember = Console.ReadLine();
+                            // End the booking
+                            if (_memberRepository.GetMemberByName(bookMember).TheBooking == null)
+                            {
+                                Console.WriteLine("Member named has no booking!");
+                            }
+                            else 
+                            {
+                                _memberRepository.GetMemberByName(bookMember).EndBooking(); 
+                            }
+                            Console.ReadKey();
+                            break;
+                        }
+                    case "20":
+                        {
+                            // View member statistics
+                            Console.WriteLine("Choice 20");
+                            // Show the amount of bookings a member has made next to their name
+                            foreach (IMember member in _memberRepository.GetAll())
+                            {
+                                Console.WriteLine($"Name: {member.Name}; Booking count: {member.BookingCount}");
+                            }
+                            Console.ReadKey();
+                            break;
+                        }
+                    case "21":
+                        {
+                            // View boat statistics
+                            Console.WriteLine("Choice 21");
+                            // Show the amount of bookings a boat had next to its name
+                            foreach (IBoat boat in _boatRepository.GetAll())
+                            {
+                                Console.WriteLine($"Name: {boat.Name}; Booking count: {boat.BookingCount}");
+                            }
+                            Console.ReadKey();
+                            break;
+                        }
+                    case "22":
+                        {
+                            // Register for event
+                            Console.WriteLine("Choice 22");
+                            Console.WriteLine("Select registering member by name");
+                            _memberRepository.PrintAll();
+                            IMember register;
+                            try
+                            {
+                                register = _memberRepository.GetMemberByName(Console.ReadLine());
+                            }
+                            catch (ArgumentException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            _eventRepository.PrintAll();
+                            if (_eventRepository.Count == 0)
+                            {
+                                Console.WriteLine("nothing here :(");
+                                Console.ReadLine();
+                                break;
+                            }
+                            Console.WriteLine("Select event by ID");
+                            string selectedString = Console.ReadLine();
+                            while (selectedString == null)
+                            {
+                                Console.WriteLine("Enter an ID");
+                                selectedString = Console.ReadLine();
+                            }
+                            int selectedInt;
+                            try
+                            {
+                                selectedInt = int.Parse(selectedString);
+                            }
+                            catch (Exception e)
+                            {
+                                Console.WriteLine(e.StackTrace);
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            Console.WriteLine("Will you be at the event? y/n");
+                            string registeredString = Console.ReadLine();
+                            bool registered = (registeredString[0] == 'y') ? true : false;
+
+                            int noOfPeople;
+                            if (registered)
+                            {
+                                Console.WriteLine("How many people are you bringing? (excluding yourself)");
+                                while (!int.TryParse(Console.ReadLine(), out noOfPeople))
+                                {
+                                    Console.WriteLine("Please enter a number");
+                                }
+                                noOfPeople++;
+                            }
+                            else noOfPeople = 0;
+
+                            Console.WriteLine("Leave a comment or leave blank, then press 'Enter' to continue");
+                            string commentChoice = Console.ReadLine();
+                            string? comment = (commentChoice.Length != 0) ? commentChoice : null;
+
+                            _eventRepository.RegisterForEvent(selectedInt, registered, noOfPeople, register, comment);
+
+                            break;
+                        }
+                    case "23":
+                        {
+                            // View all registered for event
+                            Console.WriteLine("Choice 23");
+                            _eventRepository.PrintAll();
+                            if (_eventRepository.Count == 0)
+                            {
+                                Console.WriteLine("nothing here :(");
+                                Console.ReadLine();
+                                break;
+                            }
+                            Console.WriteLine("Select event by ID");
+                            string selectedString = Console.ReadLine();
+                            while (selectedString == null)
+                            {
+                                Console.WriteLine("Enter an ID");
+                                selectedString = Console.ReadLine();
+                            }
+                            int selectedInt;
+                            try
+                            {
+                                selectedInt = int.Parse(selectedString);
+                            }
+                            catch (Exception e)
+                            {
+                                Console.WriteLine(e.StackTrace);
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            _eventRepository.ViewAllRegistered(selectedInt);
+                            Console.ReadLine();
+
                             break;
                         }
                     case "99":
