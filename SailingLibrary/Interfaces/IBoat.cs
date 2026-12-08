@@ -18,5 +18,6 @@ namespace SailingLibrary.Interfaces
         void ChangeBoatType(BoatType boatType);
         void ToggleBooked();
         string ToString();
+        void PrintDamages();
     }
 }

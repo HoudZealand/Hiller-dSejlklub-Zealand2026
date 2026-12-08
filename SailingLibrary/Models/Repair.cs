@@ -7,10 +7,19 @@ namespace SailingLibrary.Models
 {
     public class Repair : IRepair
     {
-        public DateTime Date { get; private set; }
+        public DateTime CreationDate { get; private set; }
 
         public Member RepairResponsible { get; private set; }
 
         public double Price { get; private set; }
+        public Damage TheDamage { get; private set; }
+        public Repair(DateTime creationDate, Member repairResponsible, Double price, Damage theDamage)
+        {
+            CreationDate = creationDate;
+            RepairResponsible = repairResponsible;
+            Price = price;
+            TheDamage = theDamage;
+        }
+
     }
 }

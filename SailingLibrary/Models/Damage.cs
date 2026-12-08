@@ -7,10 +7,22 @@ namespace SailingLibrary.Models
 {
     public class Damage : IDamage
     {
-        public DateTime Date { get; private set; }
+        public DateTime CreationDate { get; private set; }
 
         public Member DamageResponsible { get; private set; }
 
         public string Description { get; private set; }
+
+        public Damage(DateTime creationDate, Member damageResponsible, string description)
+        {
+            CreationDate = creationDate;
+            DamageResponsible = damageResponsible;
+            Description = description;
+        }
+
+        public override string ToString()
+        {
+            return $"{DamageResponsible.Name} har meldt følgende skade: {Description} d. {CreationDate.ToString("dd-MM-yyyy")}";
+        }
 }
 }

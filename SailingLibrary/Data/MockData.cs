@@ -12,12 +12,14 @@ namespace SailingLibrary.Data
         static List<IMember> _memberData;
         static List<IBoat> _boatData;
         static List<IEvent> _eventData;
+        static List<IDamage> _damageData;
 
         private static void CreateData()
         {
             _memberData = new List<IMember>();
             _boatData = new List<IBoat>();
             _eventData = new List<IEvent>();
+            _damageData = new List<IDamage>();
 
             _memberData.Add(new Member(name: "Niels Henrik Meedom", phone: "31659882", email: "meedom73@gmail.com", address: "Kulsvier Huse 1, Gadevang, 3400 Hillerød", memberType: MemberType.Admin));
             _memberData.Add(new Member(name: "Michael Krejbjerg", phone: "21 64 98 32", email: "michael_kreiberg@hotmail.com", address: "Nødebovej 28, Nødebo, 3480 Fredensborg", memberType: MemberType.Admin));
@@ -46,6 +48,13 @@ namespace SailingLibrary.Data
             _eventData.Add(new Event(info: "Programmering-B", creator: _memberData[3],
                 startDate: new DateTime(year: 2027, month: 1, day: 13, hour: 13, minute: 45, second: 0),
                 endDate: new DateTime(year: 2027, month: 1, day: 13, hour: 15, minute: 15, second: 0)));
+
+            Member damageMan = new("Klodshans", "34343434", "hans@gmail.com", "adressevej 123", MemberType.Member);
+            Boat damagedBoat = new("unlucky", "yacht", BoatType.WAYFARER);
+            _damageData.Add(new Damage(new DateTime(2026, 12, 8, 12, 36, 49), damageMan, "ramte sten under sejlads"));
+            damagedBoat.Damages.Add(_damageData[0]);
+            _boatData.Add(damagedBoat);
+
         }
 
         public static void AddToRepository(IMemberRepository repo)

@@ -40,6 +40,7 @@ namespace ConsoleMenu.Menu
                                                 "21. View Boat Statistics\n\t" +
                                                 "22. Register For Event\n\t" +
                                                 "23. View All Registered For Event\n\t" +
+                                                "24. View boat damages\n\t" +
                                                 "99. Add MockData to Repositories\n\t" +
                                                 "Q. Afslut\n\n\t" +
                                                 "Indtast valg:";
@@ -806,6 +807,20 @@ namespace ConsoleMenu.Menu
                             _eventRepository.ViewAllRegistered(selectedInt);
                             Console.ReadLine();
 
+                            break;
+                        }
+                    case "24":
+                        {
+                            Console.WriteLine("Choice 24");
+                            Console.WriteLine("Enter ID of boat to view:");
+                            foreach (IBoat boat in _boatRepository.GetAll())
+                            {
+                                Console.Write(boat.Name + " ");
+                                Console.WriteLine("ID: " + boat.ID);
+                            }
+                            int boatID = Convert.ToInt32(Console.ReadLine());
+                            _boatRepository._boats[boatID].PrintDamages();
+                            Console.ReadLine();
                             break;
                         }
                     case "99":

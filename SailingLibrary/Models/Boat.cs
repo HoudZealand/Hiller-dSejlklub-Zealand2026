@@ -8,6 +8,7 @@ namespace SailingLibrary.Models
 {
     public class Boat : IBoat
     {
+
         private static int globalID;
         private static int NewID { get { return ++globalID; } }
         
@@ -20,12 +21,16 @@ namespace SailingLibrary.Models
         public BoatType TheBoatType { get; private set; }
         public bool IsBooked { get; private set; }
         public int BookingCount { get; private set; }
+
+        public List<IDamage> Damages { get; private set; }
+        public List<IRepair> Repairs { get; private set; }
         public Boat(string name, string model, BoatType theBoatType)
         {
             Name = name;
             Model = model;
             TheBoatType = theBoatType;
             ID = NewID;
+            Damages = new();
 
         }
 
@@ -51,6 +56,14 @@ namespace SailingLibrary.Models
                 IsBooked = false;
             }
             else { IsBooked = true; BookingCount++; }
+        }
+
+        public void PrintDamages()
+        {
+            foreach(Damage damage in Damages)
+            {
+                Console.WriteLine(damage.ToString());
+            }
         }
 
         public override string ToString()
