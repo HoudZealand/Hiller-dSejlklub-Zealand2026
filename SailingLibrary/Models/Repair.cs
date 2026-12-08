@@ -21,5 +21,12 @@ namespace SailingLibrary.Models
             TheDamage = theDamage;
         }
 
+        #region methods
+        public override string ToString()
+        {
+            return $"{RepairResponsible.Name} har fikset følgende skade: {TheDamage.Description} d. {CreationDate.ToString("dd-MM-yyyy")} til prisen {Price.ToString("F2")}";
+        }
+        #endregion
+
     }
 }

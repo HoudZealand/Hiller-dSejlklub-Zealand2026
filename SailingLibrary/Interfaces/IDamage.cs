@@ -9,7 +9,7 @@ namespace SailingLibrary.Interfaces
     {
         #region properties
         DateTime CreationDate { get; }
-        Member DamageResponsible { get; }
+        IMember DamageResponsible { get; }
         string Description { get; }
         #endregion
 

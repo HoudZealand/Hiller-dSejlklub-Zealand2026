@@ -40,7 +40,8 @@ namespace ConsoleMenu.Menu
                                                 "21. View Boat Statistics\n\t" +
                                                 "22. Register For Event\n\t" +
                                                 "23. View All Registered For Event\n\t" +
-                                                "24. View boat damages\n\t" +
+                                                "24. Report damage to boat\n\t" +
+                                                "25. View boat damages\n\t" +
                                                 "99. Add MockData to Repositories\n\t" +
                                                 "Q. Afslut\n\n\t" +
                                                 "Indtast valg:";
@@ -812,6 +813,38 @@ namespace ConsoleMenu.Menu
                     case "24":
                         {
                             Console.WriteLine("Choice 24");
+                            Console.WriteLine("Enter ID of boat to add damage to:");
+                            foreach (IBoat boat in _boatRepository.GetAll())
+                            {
+                                Console.Write(boat.Name + " ");
+                                Console.WriteLine("ID: " + boat.ID);
+                            }
+                            int boatID = Convert.ToInt32(Console.ReadLine());
+                            
+                            Console.WriteLine("Enter responsible member by name");
+                            _memberRepository.PrintAll();
+                            IMember responsible;
+                            try
+                            {
+                                responsible = _memberRepository.GetMemberByName(Console.ReadLine());
+                            }
+                            catch (ArgumentException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            Console.WriteLine("Describe the incident");
+                            string description = Console.ReadLine();
+                            _boatRepository._boats[boatID].Damages.Add(new Damage(DateTime.Today, responsible, description));
+                            Console.WriteLine("Damage succsesfully added");
+                            Console.ReadLine();
+                            break;
+                        }
+                    case "25":
+                        {
+                            Console.WriteLine("Choice 25");
                             Console.WriteLine("Enter ID of boat to view:");
                             foreach (IBoat boat in _boatRepository.GetAll())
                             {

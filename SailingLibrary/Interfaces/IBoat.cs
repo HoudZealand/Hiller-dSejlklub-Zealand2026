@@ -13,6 +13,9 @@ namespace SailingLibrary.Interfaces
         BoatType TheBoatType { get;  }
         bool IsBooked { get; }
         int BookingCount { get; }
+        List<IDamage> Damages { get; }
+        List<IRepair> Repairs { get; }
+
         void ChangeName(string name);
         void ChangeModel(string model);
         void ChangeBoatType(BoatType boatType);

@@ -7,9 +7,13 @@ namespace SailingLibrary.Interfaces
 {
     public interface IRepair
     {
+
         DateTime CreationDate { get; }
         Member RepairResponsible { get; }
         double Price { get; }
         Damage TheDamage { get; }
+
+
+        public string ToString();
     }
 }
