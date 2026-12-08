@@ -14,6 +14,7 @@ namespace SailingLibrary.Models
         public IMember Creator { get; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
+        public List<Registration> Registrations { get; set; }
 
         public Event(string info, IMember creator, DateTime startDate, DateTime endDate)
         {
@@ -22,6 +23,15 @@ namespace SailingLibrary.Models
             Creator = creator;
             StartDate = startDate;
             EndDate = endDate;
+            Registrations = new List<Registration>();
+        }
+
+        public void PrintAllRegistered()
+        {
+            foreach(Registration r in Registrations)
+            {
+                Console.WriteLine(r.ToString());
+            }
         }
 
         public override string ToString()

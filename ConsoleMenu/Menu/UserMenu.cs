@@ -5,6 +5,7 @@ using SailingLibrary.Interfaces;
 using SailingLibrary.Models;
 using SailingLibrary.Services;
 using System.Globalization;
+using System.Reflection.Metadata;
 using System.Runtime.InteropServices;
 
 namespace ConsoleMenu.Menu
@@ -37,6 +38,8 @@ namespace ConsoleMenu.Menu
                                                 "19. End Booking\n\t" +
                                                 "20. View Member Statistics\n\t" +
                                                 "21. View Boat Statistics\n\t" +
+                                                "22. Register For Event\n\t" +
+                                                "23. View All Registered For Event\n\t" +
                                                 "99. Add MockData to Repositories\n\t" +
                                                 "Q. Afslut\n\n\t" +
                                                 "Indtast valg:";
@@ -158,6 +161,7 @@ namespace ConsoleMenu.Menu
                     case "6":
                         {
                             // Add Event
+                            Console.WriteLine("Choice 6");
                             Console.WriteLine("Enter event info");
                             string info = Console.ReadLine();
                             if(info == null)
@@ -236,6 +240,7 @@ namespace ConsoleMenu.Menu
                     case "7":
                         {
                             // Remove Event
+                            Console.WriteLine("Choice 7");
                             _eventRepository.PrintAll();
                             if (_eventRepository.Count == 0) Console.WriteLine("nothing here :(");
                             Console.WriteLine("Select event by ID");
@@ -271,6 +276,7 @@ namespace ConsoleMenu.Menu
                     case "8":
                         {
                             // Show All Events
+                            Console.WriteLine("Choice 8");
                             _eventRepository.PrintAll();
                             if(_eventRepository.Count == 0) Console.WriteLine("nothing here :(");
                             Console.ReadLine();
@@ -280,6 +286,7 @@ namespace ConsoleMenu.Menu
                     case "9":
                         {
                             // Edit event
+                            Console.WriteLine("Choice 9");
                             _eventRepository.PrintAll();
                             if (_eventRepository.Count == 0) Console.WriteLine("nothing here :(");
                             Console.WriteLine("Select event by ID");
@@ -696,6 +703,109 @@ namespace ConsoleMenu.Menu
                                 Console.WriteLine($"Name: {boat.Name}; Booking count: {boat.BookingCount}");
                             }
                             Console.ReadKey();
+                            break;
+                        }
+                    case "22":
+                        {
+                            // Register for event
+                            Console.WriteLine("Choice 22");
+                            Console.WriteLine("Select registering member by name");
+                            _memberRepository.PrintAll();
+                            IMember register;
+                            try
+                            {
+                                register = _memberRepository.GetMemberByName(Console.ReadLine());
+                            }
+                            catch (ArgumentException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            _eventRepository.PrintAll();
+                            if (_eventRepository.Count == 0)
+                            {
+                                Console.WriteLine("nothing here :(");
+                                Console.ReadLine();
+                                break;
+                            }
+                            Console.WriteLine("Select event by ID");
+                            string selectedString = Console.ReadLine();
+                            while (selectedString == null)
+                            {
+                                Console.WriteLine("Enter an ID");
+                                selectedString = Console.ReadLine();
+                            }
+                            int selectedInt;
+                            try
+                            {
+                                selectedInt = int.Parse(selectedString);
+                            }
+                            catch (Exception e)
+                            {
+                                Console.WriteLine(e.StackTrace);
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            Console.WriteLine("Will you be at the event? y/n");
+                            string registeredString = Console.ReadLine();
+                            bool registered = (registeredString[0] == 'y') ? true : false;
+
+                            int noOfPeople;
+                            if (registered)
+                            {
+                                Console.WriteLine("How many people are you bringing? (excluding yourself)");
+                                while (!int.TryParse(Console.ReadLine(), out noOfPeople))
+                                {
+                                    Console.WriteLine("Please enter a number");
+                                }
+                                noOfPeople++;
+                            }
+                            else noOfPeople = 0;
+
+                            Console.WriteLine("Leave a comment or leave blank, then press 'Enter' to continue");
+                            string commentChoice = Console.ReadLine();
+                            string? comment = (commentChoice.Length != 0) ? commentChoice : null;
+
+                            _eventRepository.RegisterForEvent(selectedInt, registered, noOfPeople, register, comment);
+
+                            break;
+                        }
+                    case "23":
+                        {
+                            // View all registered for event
+                            Console.WriteLine("Choice 23");
+                            _eventRepository.PrintAll();
+                            if (_eventRepository.Count == 0)
+                            {
+                                Console.WriteLine("nothing here :(");
+                                Console.ReadLine();
+                                break;
+                            }
+                            Console.WriteLine("Select event by ID");
+                            string selectedString = Console.ReadLine();
+                            while (selectedString == null)
+                            {
+                                Console.WriteLine("Enter an ID");
+                                selectedString = Console.ReadLine();
+                            }
+                            int selectedInt;
+                            try
+                            {
+                                selectedInt = int.Parse(selectedString);
+                            }
+                            catch (Exception e)
+                            {
+                                Console.WriteLine(e.StackTrace);
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            _eventRepository.ViewAllRegistered(selectedInt);
+                            Console.ReadLine();
+
                             break;
                         }
                     case "99":

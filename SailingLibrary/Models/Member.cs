@@ -74,11 +74,11 @@ namespace SailingLibrary.Models
         }
         public override string ToString()
         {
-            return $"Name: {Name}; Member Type: {TheMemberType}";
+            return $"Name: {Name}, Member Type: {TheMemberType}";
         }
         public string AdminToString()
         {
-            return $"Name {Name}; Member Type: {TheMemberType}; Phone: {Phone}; Email: {Email}; Address: {Address}";
+            return $"Name {Name}, Member Type: {TheMemberType}, Phone: {Phone}, Email: {Email}, Address: {Address}";
         }
         #endregion Methods
     }
