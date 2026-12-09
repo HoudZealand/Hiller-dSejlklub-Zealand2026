@@ -51,8 +51,7 @@ namespace ConsoleMenu.Menu
             ("View Member Statistics", MemberType.Admin),
             ("View Boat Statistics", MemberType.Admin),
             ("Register For Event", MemberType.Member),
-            ("View All Registered For Event", MemberType.Member),
-            ("hi!", MemberType.Member)
+            ("View All Registered For Event", MemberType.Member)
         };
         Dictionary<int, int> _activeMenu;
         private string _choices;
