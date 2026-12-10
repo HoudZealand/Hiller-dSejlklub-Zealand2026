@@ -31,6 +31,7 @@ namespace SailingLibrary.Models
             TheBoatType = theBoatType;
             ID = NewID;
             Damages = new();
+            Repairs = new();
 
         }
 
@@ -64,6 +65,23 @@ namespace SailingLibrary.Models
             {
                 Console.WriteLine(damage.ToString());
             }
+        }
+        public void PrintRepairs()
+        {
+            foreach (Repair repair in Repairs)
+            {
+                Console.WriteLine(repair.ToString());
+            }
+        }
+        public void AddDamage(Damage damage)
+        {
+            Damages.Add(damage);
+        }
+
+        public void AddRepair(Repair repair)
+        {
+            Repairs.Add(repair);
+            Damages.Remove(repair.TheDamage);
         }
 
         public override string ToString()

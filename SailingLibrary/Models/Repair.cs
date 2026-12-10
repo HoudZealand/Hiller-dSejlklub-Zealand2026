@@ -9,11 +9,11 @@ namespace SailingLibrary.Models
     {
         public DateTime CreationDate { get; private set; }
 
-        public Member RepairResponsible { get; private set; }
+        public IMember RepairResponsible { get; private set; }
 
         public double Price { get; private set; }
-        public Damage TheDamage { get; private set; }
-        public Repair(DateTime creationDate, Member repairResponsible, Double price, Damage theDamage)
+        public IDamage TheDamage { get; private set; }
+        public Repair(DateTime creationDate, IMember repairResponsible, Double price, IDamage theDamage)
         {
             CreationDate = creationDate;
             RepairResponsible = repairResponsible;

@@ -22,5 +22,8 @@ namespace SailingLibrary.Interfaces
         void ToggleBooked();
         string ToString();
         void PrintDamages();
+        void PrintRepairs();
+        void AddDamage(Damage damage);
+        void AddRepair(Repair repair);
     }
 }

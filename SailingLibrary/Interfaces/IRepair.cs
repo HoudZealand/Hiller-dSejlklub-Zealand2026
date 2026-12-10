@@ -9,9 +9,9 @@ namespace SailingLibrary.Interfaces
     {
 
         DateTime CreationDate { get; }
-        Member RepairResponsible { get; }
+        IMember RepairResponsible { get; }
         double Price { get; }
-        Damage TheDamage { get; }
+        IDamage TheDamage { get; }
 
 
         public string ToString();

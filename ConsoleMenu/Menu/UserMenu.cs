@@ -41,7 +41,8 @@ namespace ConsoleMenu.Menu
                                                 "22. Register For Event\n\t" +
                                                 "23. View All Registered For Event\n\t" +
                                                 "24. Report damage to boat\n\t" +
-                                                "25. View boat damages\n\t" +
+                                                "25. Report repair of a damaged boat\n\t" +
+                                                "26. View boat damages\n\t" +
                                                 "99. Add MockData to Repositories\n\t" +
                                                 "Q. Afslut\n\n\t" +
                                                 "Indtast valg:";
@@ -813,6 +814,12 @@ namespace ConsoleMenu.Menu
                     case "24":
                         {
                             Console.WriteLine("Choice 24");
+                            if (_boatRepository.Count == 0)
+                            {
+                                Console.WriteLine("no boats avaliable");
+                                Console.ReadLine();
+                                break;
+                            }
                             Console.WriteLine("Enter ID of boat to add damage to:");
                             foreach (IBoat boat in _boatRepository.GetAll())
                             {
@@ -837,7 +844,7 @@ namespace ConsoleMenu.Menu
 
                             Console.WriteLine("Describe the incident");
                             string description = Console.ReadLine();
-                            _boatRepository._boats[boatID].Damages.Add(new Damage(DateTime.Today, responsible, description));
+                            _boatRepository._boats[boatID].AddDamage(new Damage(DateTime.Today, responsible, description));
                             Console.WriteLine("Damage succsesfully added");
                             Console.ReadLine();
                             break;
@@ -845,14 +852,77 @@ namespace ConsoleMenu.Menu
                     case "25":
                         {
                             Console.WriteLine("Choice 25");
-                            Console.WriteLine("Enter ID of boat to view:");
+                            if (_boatRepository.Count == 0)
+                            {
+                                Console.WriteLine("no boats avaliable");
+                                Console.ReadLine();
+                                break;
+                            }
+                            Console.WriteLine("Enter ID of boat to add repairs to:");
                             foreach (IBoat boat in _boatRepository.GetAll())
                             {
                                 Console.Write(boat.Name + " ");
-                                Console.WriteLine("ID: " + boat.ID);
+                                Console.Write("ID: " + boat.ID);
+                                Console.WriteLine(", damages count: " + boat.Damages.Count());
                             }
                             int boatID = Convert.ToInt32(Console.ReadLine());
+
+                            if (_boatRepository._boats[boatID].Damages.Count() == 0)
+                            {
+                                Console.WriteLine("Specified boat has no current damages to repair");
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            Console.WriteLine("Which damage would you like to repair?");
+                            for (int i = 0; i < _boatRepository._boats[boatID].Damages.Count(); i++)
+                            {
+                                Console.WriteLine($"damage {i+1}: {_boatRepository._boats[boatID].Damages[i].ToString()}");
+                            }
+                            int damageNumber = Convert.ToInt32(Console.ReadLine())-1;
+
+                            Console.WriteLine("Enter repairing member by name");
+                            _memberRepository.PrintAll();
+                            IMember responsible;
+                            try
+                            {
+                                responsible = _memberRepository.GetMemberByName(Console.ReadLine());
+                            }
+                            catch (ArgumentException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            Console.WriteLine("Enter price of repair");
+                            double price = Convert.ToDouble(Console.ReadLine());
+                            _boatRepository._boats[boatID].AddRepair(new Repair(DateTime.Today, responsible, price, _boatRepository._boats[boatID].Damages[damageNumber]));
+                            Console.WriteLine("repair succsesfully added");
+                            Console.ReadLine();
+                            break;
+                        }
+                    case "26":
+                        {
+                            Console.WriteLine("Choice 26");
+                            if (_boatRepository.Count == 0)
+                            {
+                                Console.WriteLine("no boats avaliable");
+                                Console.ReadLine();
+                                break;
+                            }
+                            Console.WriteLine("Enter ID of boat to view damages and repairs of:");
+                            foreach (IBoat boat in _boatRepository.GetAll())
+                            {
+                                Console.Write(boat.Name + " ");
+                                Console.Write("ID: " + boat.ID);
+                                Console.WriteLine(", damages and repairs count: " + (boat.Damages.Count() + boat.Repairs.Count()));
+                            }
+                            int boatID = Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine($"current damages of {_boatRepository._boats[boatID].Name}");
                             _boatRepository._boats[boatID].PrintDamages();
+                            Console.WriteLine($"current repairs of {_boatRepository._boats[boatID].Name}");
+                            _boatRepository._boats[boatID].PrintRepairs();
                             Console.ReadLine();
                             break;
                         }
