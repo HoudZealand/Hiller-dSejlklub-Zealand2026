@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="ConsoleMenu/ConsoleMenu.csproj" Id="ac1bf62b-e9c1-40db-a29a-213533347067" />
+  <Project Path="DebugConsole/DebugConsole.csproj" Id="422e5cbe-2cc7-46b3-9e53-6cfbc5675c95" />
   <Project Path="SailingLibrary/SailingLibrary.csproj" />
 </Solution>

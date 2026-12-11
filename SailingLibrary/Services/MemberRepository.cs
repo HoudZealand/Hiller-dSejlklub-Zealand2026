@@ -101,6 +101,31 @@ namespace SailingLibrary.Services
             }
         }
 
+        public void PrintSorted()
+        {
+            List<IMember> sortedMembers = _members.Values.ToList();
+
+            int listBound = sortedMembers.Count - 1;
+            while(listBound > 0)
+            {
+                for(int i = 0; i < listBound; i++)
+                {
+                    if (sortedMembers[i].Name.CompareTo(sortedMembers[i+1].Name) > 0)
+                    {
+                        IMember temp = sortedMembers[i];
+                        sortedMembers[i] = sortedMembers[i + 1];
+                        sortedMembers[i + 1] = temp;
+                    }
+                }
+                listBound--;
+            }
+
+            foreach(IMember m in sortedMembers)
+            {
+                Console.WriteLine(m.ToString());
+            }
+        }
+
         public void AdminPrintAll()
         {
             foreach(var member in GetAll())

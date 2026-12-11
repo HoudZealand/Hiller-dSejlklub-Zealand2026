@@ -19,6 +19,7 @@ namespace SailingLibrary.Interfaces
         List<IMember> GetAllByType(MemberType memberType);
         void PrintAll();
         void AdminPrintAll();
+        void PrintSorted();
         #endregion Methods
     }
 }
