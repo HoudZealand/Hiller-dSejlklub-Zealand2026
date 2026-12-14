@@ -722,7 +722,7 @@ namespace ConsoleMenu.Menu
                             catch (ArgumentException e)
                             {
                                 Console.WriteLine(e.Message);
-                                Console.ReadLine();
+                                Console.ReadKey();
                                 break;
                             }
 
@@ -730,7 +730,7 @@ namespace ConsoleMenu.Menu
                             if (_eventRepository.Count == 0)
                             {
                                 Console.WriteLine("nothing here :(");
-                                Console.ReadLine();
+                                Console.ReadKey();
                                 break;
                             }
                             Console.WriteLine("Select event by ID");
@@ -748,7 +748,7 @@ namespace ConsoleMenu.Menu
                             catch (Exception e)
                             {
                                 Console.WriteLine(e.StackTrace);
-                                Console.ReadLine();
+                                Console.ReadKey();
                                 break;
                             }
 
@@ -784,7 +784,7 @@ namespace ConsoleMenu.Menu
                             if (_eventRepository.Count == 0)
                             {
                                 Console.WriteLine("nothing here :(");
-                                Console.ReadLine();
+                                Console.ReadKey();
                                 break;
                             }
                             Console.WriteLine("Select event by ID");
@@ -802,12 +802,12 @@ namespace ConsoleMenu.Menu
                             catch (Exception e)
                             {
                                 Console.WriteLine(e.StackTrace);
-                                Console.ReadLine();
+                                Console.ReadKey();
                                 break;
                             }
 
                             _eventRepository.ViewAllRegistered(selectedInt);
-                            Console.ReadLine();
+                            Console.ReadKey();
 
                             break;
                         }
@@ -817,7 +817,7 @@ namespace ConsoleMenu.Menu
                             if (_boatRepository.Count == 0)
                             {
                                 Console.WriteLine("no boats avaliable");
-                                Console.ReadLine();
+                                Console.ReadKey();
                                 break;
                             }
                             Console.WriteLine("Enter ID of boat to add damage to:");
@@ -838,7 +838,7 @@ namespace ConsoleMenu.Menu
                             catch (ArgumentException e)
                             {
                                 Console.WriteLine(e.Message);
-                                Console.ReadLine();
+                                Console.ReadKey();
                                 break;
                             }
 
@@ -846,7 +846,7 @@ namespace ConsoleMenu.Menu
                             string description = Console.ReadLine();
                             _boatRepository._boats[boatID].AddDamage(new Damage(DateTime.Today, responsible, description));
                             Console.WriteLine("Damage succsesfully added");
-                            Console.ReadLine();
+                            Console.ReadKey();
                             break;
                         }
                     case "25":
@@ -855,7 +855,7 @@ namespace ConsoleMenu.Menu
                             if (_boatRepository.Count == 0)
                             {
                                 Console.WriteLine("no boats avaliable");
-                                Console.ReadLine();
+                                Console.ReadKey();
                                 break;
                             }
                             Console.WriteLine("Enter ID of boat to add repairs to:");
@@ -870,7 +870,7 @@ namespace ConsoleMenu.Menu
                             if (_boatRepository._boats[boatID].Damages.Count() == 0)
                             {
                                 Console.WriteLine("Specified boat has no current damages to repair");
-                                Console.ReadLine();
+                                Console.ReadKey();
                                 break;
                             }
 
@@ -891,7 +891,7 @@ namespace ConsoleMenu.Menu
                             catch (ArgumentException e)
                             {
                                 Console.WriteLine(e.Message);
-                                Console.ReadLine();
+                                Console.ReadKey();
                                 break;
                             }
 
@@ -899,7 +899,7 @@ namespace ConsoleMenu.Menu
                             double price = Convert.ToDouble(Console.ReadLine());
                             _boatRepository._boats[boatID].AddRepair(new Repair(DateTime.Today, responsible, price, _boatRepository._boats[boatID].Damages[damageNumber]));
                             Console.WriteLine("repair succsesfully added");
-                            Console.ReadLine();
+                            Console.ReadKey();
                             break;
                         }
                     case "26":
@@ -908,7 +908,7 @@ namespace ConsoleMenu.Menu
                             if (_boatRepository.Count == 0)
                             {
                                 Console.WriteLine("no boats avaliable");
-                                Console.ReadLine();
+                                Console.ReadKey();
                                 break;
                             }
                             Console.WriteLine("Enter ID of boat to view damages and repairs of:");
@@ -923,7 +923,16 @@ namespace ConsoleMenu.Menu
                             _boatRepository._boats[boatID].PrintDamages();
                             Console.WriteLine($"current repairs of {_boatRepository._boats[boatID].Name}");
                             _boatRepository._boats[boatID].PrintRepairs();
-                            Console.ReadLine();
+                            Console.ReadKey();
+                            break;
+                        }
+                    case "27":
+                        {
+                            // print all members sorted alphabetically
+
+                            _memberRepository.PrintSorted();
+                            Console.ReadKey();
+
                             break;
                         }
                     case "99":
