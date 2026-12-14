@@ -411,6 +411,26 @@ namespace ConsoleMenu.Menu
                                 Console.WriteLine(theBoatType);
                             }
                             BoatType boatType = (BoatType)Convert.ToInt32(Console.ReadLine());
+                            if(boatType == BoatType.MOTOR)
+                            {
+                                Console.WriteLine("Enter horsepower:");
+                                int horsepower = int.Parse(Console.ReadLine());
+                                Console.WriteLine("Enter fuel capacity:");
+                                double fuelCapacity = double.Parse(Console.ReadLine());
+                                Console.WriteLine("Enter fuel type:");
+                                foreach (FuelType theFuelType in Enum.GetValues(typeof(FuelType)))
+                                {
+                                    Console.Write((int)theFuelType + " ");
+                                    Console.WriteLine(theFuelType);
+                                }
+                                FuelType fuelType = (FuelType)Convert.ToInt32(Console.ReadLine());
+                                AddMotorboatController addMotorboatController = new(name, model, boatType, horsepower, fuelCapacity, fuelType, _boatRepository);
+                                addMotorboatController.AddBoat();
+
+                                Console.WriteLine($"Motorboat {name} has been added");
+                                Console.ReadKey();
+                                break;
+                            }
                             AddBoatController addBoatController = new(name, model, boatType, _boatRepository);
                             addBoatController.AddBoat();
                             

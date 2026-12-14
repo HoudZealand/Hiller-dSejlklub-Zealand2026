@@ -13,7 +13,6 @@ namespace ConsoleMenu.Controllers.Boats
 
         public AddBoatController(string name, string model, BoatType boatType, IBoatRepository boatRepository)
         {
-
             Boat = new Boat(name, model, boatType);
             _boatRepository = boatRepository;
         }
