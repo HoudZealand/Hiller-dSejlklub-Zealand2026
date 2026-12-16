@@ -8,21 +8,26 @@ namespace SailingLibrary.Services
 {
     public class BoatRepository : IBoatRepository
     {
+        #region properties
         public Dictionary<int, IBoat> _boats;
         public int Count { get { return _boats.Count; } }
+        #endregion
+
+        #region constructor
 
         public BoatRepository()
         {
             _boats = new();
         }
-
+        #endregion
+        #region methods
         public void AddBoat(IBoat boat)
         {
             _boats.Add(boat.ID, boat);
         }
 
         public List<IBoat> GetAll()
-        {
+        {   
             return _boats.Values.ToList();
         }
 
@@ -65,5 +70,6 @@ namespace SailingLibrary.Services
             if (name != null || name.Length > 0) _boats[ID].ChangeName(name);
             if (model != null || model.Length > 0) _boats[ID].ChangeModel(model);
         }
+        #endregion
     }
 }

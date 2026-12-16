@@ -8,7 +8,7 @@ namespace SailingLibrary.Models
 {
     public class Boat : IBoat
     {
-
+        #region properties
         private static int globalID;
         private static int NewID { get { return ++globalID; } }
         
@@ -24,6 +24,8 @@ namespace SailingLibrary.Models
 
         public List<IDamage> Damages { get; private set; }
         public List<IRepair> Repairs { get; private set; }
+        #endregion
+        #region constructor
         public Boat(string name, string model, BoatType theBoatType)
         {
             Name = name;
@@ -34,7 +36,8 @@ namespace SailingLibrary.Models
             Repairs = new();
 
         }
-
+        #endregion
+        #region methods
         public void ChangeName(string name)
         {
             Name = name;
@@ -88,5 +91,6 @@ namespace SailingLibrary.Models
         {
             return $"Name: {Name}; Model: {Model}; Boat Type: {TheBoatType}; Is booked: {IsBooked}";
         }
+        #endregion
     }
 }

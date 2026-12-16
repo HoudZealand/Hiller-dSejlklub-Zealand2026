@@ -17,6 +17,7 @@ namespace SailingLibrary.Interfaces
         void UpdateMember(string oldPhone, MemberType memberType, string? name, string? phone, string? email, string? address);
         List<IMember> GetAll();
         List<IMember> GetAllByType(MemberType memberType);
+        public IMember GetMemberByName(string name);
         void PrintAll();
         void AdminPrintAll();
         void PrintSorted();

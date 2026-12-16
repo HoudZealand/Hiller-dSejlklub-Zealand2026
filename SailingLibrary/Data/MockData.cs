@@ -9,11 +9,13 @@ namespace SailingLibrary.Data
 {
     public class MockData
     {
+        #region properties
         static List<IMember> _memberData;
         static List<IBoat> _boatData;
         static List<IEvent> _eventData;
         static List<IDamage> _damageData;
-
+        #endregion
+        #region methods
         private static void CreateData()
         {
             _memberData = new List<IMember>();
@@ -81,5 +83,6 @@ namespace SailingLibrary.Data
                 repo.AddEvent(e);
             }
         }
+        #endregion
     }
 }

@@ -12,6 +12,7 @@ namespace ConsoleMenu.Menu
 {
     public class UserMenu
     {
+        #region properties
         private MemberRepository _memberRepository = new();
         private EventRepository _eventRepository = new();
         private BoatRepository _boatRepository = new();
@@ -30,22 +31,25 @@ namespace ConsoleMenu.Menu
                                                 "11. Update boat\n\t" + 
                                                 "12. Remove boat\n\t" +
                                                 "13. See all boats\n\t" +
-                                                "14. Add Blog Post\n\t" +
-                                                "15. Edit Blog Post\n\t" +
-                                                "16. Remove Blog Post\n\t" +
-                                                "17. Book A Boat\n\t" +
-                                                "18. View Active Bookings\n\t" +
-                                                "19. End Booking\n\t" +
-                                                "20. View Member Statistics\n\t" +
-                                                "21. View Boat Statistics\n\t" +
-                                                "22. Register For Event\n\t" +
-                                                "23. View All Registered For Event\n\t" +
-                                                "24. Report damage to boat\n\t" +
-                                                "25. Report repair of a damaged boat\n\t" +
-                                                "26. View boat damages\n\t" +
+                                                "14. See all boats of a given type\n\t" +
+                                                "15. Add Blog Post\n\t" +
+                                                "16. Edit Blog Post\n\t" +
+                                                "17. Remove Blog Post\n\t" +
+                                                "18. Book A Boat\n\t" +
+                                                "19. View Active Bookings\n\t" +
+                                                "20. End Booking\n\t" +
+                                                "21. View Member Statistics\n\t" +
+                                                "22. View Boat Statistics\n\t" +
+                                                "23. Register For Event\n\t" +
+                                                "24. View All Registered For Event\n\t" +
+                                                "25. Report damage to boat\n\t" +
+                                                "26. Report repair of a damaged boat\n\t" +
+                                                "27. View boat damages\n\t" +
                                                 "99. Add MockData to Repositories\n\t" +
                                                 "Q. Afslut\n\n\t" +
                                                 "Indtast valg:";
+        #endregion
+        #region methods
         private static string ReadChoice(string choices)
         {
             Console.Clear();
@@ -495,8 +499,36 @@ namespace ConsoleMenu.Menu
                         }
                     case "14":
                         {
-                            // add blogpost
+                            // see all boats of given type
                             Console.WriteLine("Choice 14");
+                            Console.WriteLine("Enter type of boat to view");
+                            Console.WriteLine("Enter boat type:");
+                            foreach (BoatType theBoatType in Enum.GetValues(typeof(BoatType)))
+                            {
+                                Console.Write((int)theBoatType + " ");
+                                Console.WriteLine(theBoatType);
+                            }
+                            BoatType boatType = (BoatType)Convert.ToInt32(Console.ReadLine());
+                            List<IBoat> BoatsByType = new();
+                            BoatsByType = _boatRepository.GetBoatsByType(boatType);
+                            if (BoatsByType.Count == 0)
+                            {
+                                Console.WriteLine("No boats of given type");
+                            }
+                            else
+                            {
+                                foreach (Boat boat in BoatsByType)
+                                {
+                                    Console.WriteLine(boat.ToString());
+                                }
+                            }
+                            Console.ReadKey();
+                            break;
+                        }
+                    case "15":
+                        {
+                            // add blogpost
+                            Console.WriteLine("Choice 15");
                             DateTime creationDate = DateTime.Today;
 
                             Console.WriteLine("Enter post creator by name");
@@ -525,10 +557,10 @@ namespace ConsoleMenu.Menu
 
                             break;
                         }
-                    case "15":
+                    case "16":
                         {
                             // edit blogpost
-                            Console.WriteLine("Choice 15");
+                            Console.WriteLine("Choice 16");
                             Console.WriteLine("Select blog post by ID");
                             try {
                                 _blogPostRepository.PrintAll();
@@ -564,10 +596,10 @@ namespace ConsoleMenu.Menu
 
                             break;
                         }
-                    case "16":
+                    case "17":
                         {
                             // remove blogpost
-                            Console.WriteLine("Choice 16");
+                            Console.WriteLine("Choice 17");
                             Console.WriteLine("Select blog post by ID");
                             try
                             {
@@ -596,11 +628,11 @@ namespace ConsoleMenu.Menu
 
                             break;
                         }
-                    case "17":
+                    case "18":
                         {
                             // Book boat
                             // View list of members
-                            Console.WriteLine("Choice 17");
+                            Console.WriteLine("Choice 18");
                             _memberRepository.PrintAll();
                             Console.WriteLine();
                             Console.WriteLine("Enter name of member that will book:");
@@ -662,10 +694,10 @@ namespace ConsoleMenu.Menu
                             }
                             else { break; }
                         }
-                    case "18":
+                    case "19":
                         {
                             // View active bookings
-                            Console.WriteLine("Choice 18");
+                            Console.WriteLine("Choice 19");
                             // Show all boats that have IsBooked = true
                             foreach (IMember member in _memberRepository.GetAll())
                             {
@@ -677,10 +709,10 @@ namespace ConsoleMenu.Menu
                             }
                             break;
                         }
-                    case "19":
+                    case "20":
                         {
                             // End booking
-                            Console.WriteLine("Choice 19");
+                            Console.WriteLine("Choice 20");
                             // Show all members that have an active booking
                             foreach (IMember member in _memberRepository.GetAll())
                             {
@@ -704,10 +736,10 @@ namespace ConsoleMenu.Menu
                             Console.ReadKey();
                             break;
                         }
-                    case "20":
+                    case "21":
                         {
                             // View member statistics
-                            Console.WriteLine("Choice 20");
+                            Console.WriteLine("Choice 21");
                             // Show the amount of bookings a member has made next to their name
                             foreach (IMember member in _memberRepository.GetAll())
                             {
@@ -716,10 +748,10 @@ namespace ConsoleMenu.Menu
                             Console.ReadKey();
                             break;
                         }
-                    case "21":
+                    case "22":
                         {
                             // View boat statistics
-                            Console.WriteLine("Choice 21");
+                            Console.WriteLine("Choice 22");
                             // Show the amount of bookings a boat had next to its name
                             foreach (IBoat boat in _boatRepository.GetAll())
                             {
@@ -728,10 +760,10 @@ namespace ConsoleMenu.Menu
                             Console.ReadKey();
                             break;
                         }
-                    case "22":
+                    case "23":
                         {
                             // Register for event
-                            Console.WriteLine("Choice 22");
+                            Console.WriteLine("Choice 23");
                             Console.WriteLine("Select registering member by name");
                             _memberRepository.PrintAll();
                             IMember register;
@@ -796,10 +828,10 @@ namespace ConsoleMenu.Menu
 
                             break;
                         }
-                    case "23":
+                    case "24":
                         {
                             // View all registered for event
-                            Console.WriteLine("Choice 23");
+                            Console.WriteLine("Choice 24");
                             _eventRepository.PrintAll();
                             if (_eventRepository.Count == 0)
                             {
@@ -831,9 +863,9 @@ namespace ConsoleMenu.Menu
 
                             break;
                         }
-                    case "24":
+                    case "25":
                         {
-                            Console.WriteLine("Choice 24");
+                            Console.WriteLine("Choice 25");
                             if (_boatRepository.Count == 0)
                             {
                                 Console.WriteLine("no boats avaliable");
@@ -869,9 +901,9 @@ namespace ConsoleMenu.Menu
                             Console.ReadKey();
                             break;
                         }
-                    case "25":
+                    case "26":
                         {
-                            Console.WriteLine("Choice 25");
+                            Console.WriteLine("Choice 26");
                             if (_boatRepository.Count == 0)
                             {
                                 Console.WriteLine("no boats avaliable");
@@ -922,9 +954,9 @@ namespace ConsoleMenu.Menu
                             Console.ReadKey();
                             break;
                         }
-                    case "26":
+                    case "27":
                         {
-                            Console.WriteLine("Choice 26");
+                            Console.WriteLine("Choice 27");
                             if (_boatRepository.Count == 0)
                             {
                                 Console.WriteLine("no boats avaliable");
@@ -946,7 +978,7 @@ namespace ConsoleMenu.Menu
                             Console.ReadKey();
                             break;
                         }
-                    case "27":
+                    case "28":
                         {
                             // print all members sorted alphabetically
 
@@ -969,7 +1001,7 @@ namespace ConsoleMenu.Menu
                 theChoice = ReadChoice(mainMenuChoices);
             }
         }
-
+        #endregion
     }
 
 }
