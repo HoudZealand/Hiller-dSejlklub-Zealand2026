@@ -200,49 +200,62 @@ namespace ConsoleMenu.Menu
                                 break;
                             }
 
-                            Console.WriteLine("Enter the day of the event (dd-mm-yyyy format)");
-                            string[] fullDate = Console.ReadLine().Split('-');
+                            string[] fullDate = {""};
                             int year, month, day;
+
+                            while (fullDate.Length < 3)
+                            {
+                                Console.WriteLine("Enter the day of the event (dd-mm-yyyy format)");
+                                fullDate = Console.ReadLine().Split('-');
+                            }
                             try
                             {
                                 year = int.Parse(fullDate[2]);
                                 month = int.Parse(fullDate[1]);
                                 day = int.Parse(fullDate[0]);
                             }
-                            catch (Exception e)
+                            catch (FormatException e)
                             {
-                                Console.WriteLine(e.StackTrace);
+                                Console.WriteLine("Bad format");
                                 Console.ReadLine();
                                 break;
                             }
-
-                            Console.WriteLine("Enter the start-time of the event (hh:mm format)");
-                            string[] fullStartTime = Console.ReadLine().Split(':');
+                            string[] fullStartTime = { "" };
+                            while (fullStartTime.Length < 3)
+                            {
+                                Console.WriteLine("Enter the start-time of the event (hh:mm format)");
+                                fullStartTime = Console.ReadLine().Split(':');
+                            }
                             int startHour, startMinute;
                             try
                             {
                                 startHour = int.Parse(fullStartTime[1]);
                                 startMinute = int.Parse(fullStartTime[0]);
                             }
-                            catch(Exception e)
+                            catch(FormatException e)
                             {
-                                Console.WriteLine(e.StackTrace);
+                                Console.WriteLine("Bad format");
                                 Console.ReadLine();
                                 break;
                             }
                             DateTime startDate = new DateTime(year, month, day, startHour, startMinute, 0);
 
-                            Console.WriteLine("Enter the end-time of the event (hh:mm format)");
-                            string[] fullEndTime = Console.ReadLine().Split(':');
+
+                            string[] fullEndTime = { "" };
+                            while (fullEndTime.Length < 3)
+                            {
+                                Console.WriteLine("Enter the end-time of the event (hh:mm format)");
+                                fullEndTime = Console.ReadLine().Split(':');
+                            }
                             int endHour, endMinute;
                             try
                             {
                                 endHour = int.Parse(fullEndTime[1]);
                                 endMinute = int.Parse(fullEndTime[0]);
                             }
-                            catch(Exception e)
+                            catch(FormatException e)
                             {
-                                Console.WriteLine(e.StackTrace);
+                                Console.WriteLine("Bad format");
                                 Console.ReadLine();
                                 break;
                             }
@@ -316,9 +329,9 @@ namespace ConsoleMenu.Menu
                             {
                                 selectedInt = int.Parse(selectedString);
                             }
-                            catch (Exception e)
+                            catch (FormatException e)
                             {
-                                Console.WriteLine(e.StackTrace);
+                                Console.WriteLine("Not a number");
                                 Console.ReadLine();
                                 break;
                             }
@@ -326,77 +339,73 @@ namespace ConsoleMenu.Menu
                             Console.WriteLine("Enter event info (leave empty if you don't want to edit)");
                             string? info = Console.ReadLine();
 
-                            /*_memberRepository.PrintAll();
-                            Console.WriteLine("Enter event host by name (leave empty if you don't want to edit)");
-                            IMember? creator;
-                            string? selectedMember = Console.ReadLine();
-                            if (selectedMember != null)
-                            {
-                                try
-                                {
-                                    creator = _memberRepository.GetMemberByName(Console.ReadLine());
-                                }
-                                catch (ArgumentException e)
-                                {
-                                    Console.WriteLine(e.Message);
-                                    Console.ReadLine();
-                                    break;
-                                }
-                            }
-                            else creator = null;*/
-
                             Console.WriteLine("Enter the day of the event (dd-mm-yyyy format) (leave empty if you don't want to edit)");
                             string? fullDateString = Console.ReadLine();
                             DateTime? startDate, endDate;
                             
                             if (fullDateString != "")
                             {
-                                string[] fullDate = fullDateString.Split('-');
+                                string[] fullDate = { "" };
                                 int year, month, day;
+
+                                while (fullDate.Length < 3)
+                                {
+                                    Console.WriteLine("Enter the day of the event (dd-mm-yyyy format)");
+                                    fullDate = Console.ReadLine().Split('-');
+                                }
                                 try
                                 {
                                     year = int.Parse(fullDate[2]);
                                     month = int.Parse(fullDate[1]);
                                     day = int.Parse(fullDate[0]);
                                 }
-                                catch (Exception e)
+                                catch (FormatException e)
                                 {
-                                    Console.WriteLine(e.StackTrace);
+                                    Console.WriteLine("Bad format");
                                     Console.ReadLine();
                                     break;
                                 }
-
-                                Console.WriteLine("Enter the start-time of the event (hh:mm format)");
-                                string[] fullStartTime = Console.ReadLine().Split(':');
+                                string[] fullStartTime = { "" };
+                                while (fullStartTime.Length < 3)
+                                {
+                                    Console.WriteLine("Enter the start-time of the event (hh:mm format)");
+                                    fullStartTime = Console.ReadLine().Split(':');
+                                }
                                 int startHour, startMinute;
                                 try
                                 {
                                     startHour = int.Parse(fullStartTime[1]);
                                     startMinute = int.Parse(fullStartTime[0]);
                                 }
-                                catch (Exception e)
+                                catch (FormatException e)
                                 {
-                                    Console.WriteLine(e.StackTrace);
+                                    Console.WriteLine("Bad format");
                                     Console.ReadLine();
                                     break;
                                 }
                                 startDate = new DateTime(year, month, day, startHour, startMinute, 0);
 
-                                Console.WriteLine("Enter the end-time of the event (hh:mm format)");
-                                string[] fullEndTime = Console.ReadLine().Split(':');
+
+                                string[] fullEndTime = { "" };
+                                while (fullEndTime.Length < 3)
+                                {
+                                    Console.WriteLine("Enter the end-time of the event (hh:mm format)");
+                                    fullEndTime = Console.ReadLine().Split(':');
+                                }
                                 int endHour, endMinute;
                                 try
                                 {
                                     endHour = int.Parse(fullEndTime[1]);
                                     endMinute = int.Parse(fullEndTime[0]);
                                 }
-                                catch (Exception e)
+                                catch (FormatException e)
                                 {
-                                    Console.WriteLine(e.StackTrace);
+                                    Console.WriteLine("Bad format");
                                     Console.ReadLine();
                                     break;
                                 }
                                 endDate = new DateTime(year, month, day, endHour, endMinute, 0);
+
                             }
                             else
                             {
