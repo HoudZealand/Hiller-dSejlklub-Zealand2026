@@ -22,7 +22,7 @@ namespace SailingLibrary.Services
         }
 
         public List<IBoat> GetAll()
-        {
+        {   
             return _boats.Values.ToList();
         }
 
