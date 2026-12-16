@@ -313,7 +313,12 @@ namespace ConsoleMenu.Menu
                             // Edit event
                             Console.WriteLine("Choice 9");
                             _eventRepository.PrintAll();
-                            if (_eventRepository.Count == 0) Console.WriteLine("nothing here :(");
+                            if (_eventRepository.Count == 0)
+                            {
+                                Console.WriteLine("nothing here :(");
+                                Console.ReadLine();
+                                break;
+                            }
                             Console.WriteLine("Select event by ID");
                             string selectedString = Console.ReadLine();
                             while (selectedString == null)
