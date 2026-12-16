@@ -23,7 +23,7 @@ namespace SailingLibrary.Models
             TheFuelType = fuelType;
         }
         #endregion Constructor
-
+        #region methods
         public void SailMotorboat()
         {
             FuelAmount -= 1.0;
@@ -38,5 +38,6 @@ namespace SailingLibrary.Models
         {
             return base.ToString() + $"; Horsepower: {Horsepower}; Current fuel amount: {FuelAmount}; Fuel capacity: {FuelCapacity}; Fuel type: {TheFuelType}";
         }
+        #endregion
     }
 }

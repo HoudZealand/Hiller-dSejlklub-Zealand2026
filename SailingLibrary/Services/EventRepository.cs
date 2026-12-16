@@ -8,14 +8,17 @@ namespace SailingLibrary.Services
 {
     public class EventRepository : IEventRepository
     {
+        #region properties
         private Dictionary<int, IEvent> _events;
         public int Count { get { return _events.Count; } }
-
+        #endregion
+        #region constructor
         public EventRepository()
         {
             _events = new Dictionary<int, IEvent>();
         }
-
+        #endregion
+        #region methods
         public void AddEvent(IEvent theEvent)
         {
             if (_events.ContainsKey(theEvent.ID))
@@ -76,5 +79,6 @@ namespace SailingLibrary.Services
 
             return ret;
         }
+        #endregion
     }
 }

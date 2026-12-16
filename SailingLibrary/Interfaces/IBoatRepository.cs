@@ -7,10 +7,8 @@ namespace SailingLibrary.Interfaces
 {
     public interface IBoatRepository
     {
-        #region properties
         int Count { get; }
-        #endregion
-        #region properties
+
         void AddBoat(IBoat boat);
         void RemoveBoat(int ID);
         void UpdateBoat(int ID, BoatType boatType, string? name, string? model);
@@ -19,6 +17,5 @@ namespace SailingLibrary.Interfaces
         IBoat GetBoatByName(string name);
         void PrintAll();
         string ToString();
-        #endregion
     }
 }

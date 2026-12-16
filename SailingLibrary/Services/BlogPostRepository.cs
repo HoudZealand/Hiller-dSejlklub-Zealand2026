@@ -7,9 +7,11 @@ namespace SailingLibrary.Services
 {
     public class BlogPostRepository : IBlogPostRepository
     {
+        #region properties
         private Dictionary<int, IBlogPost> _blogPosts;
         public int Count { get { return _blogPosts.Count; } }
-
+        #endregion
+        #region methods
         public void AddPost(IBlogPost post)
         {
             if (_blogPosts.ContainsKey(post.ID)) throw new ArgumentException("Post already exists!");
@@ -62,5 +64,6 @@ namespace SailingLibrary.Services
 
             return ret;
         }
+        #endregion
     }
 }
