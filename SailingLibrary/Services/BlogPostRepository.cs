@@ -1,5 +1,6 @@
 ﻿using SailingLibrary.Exceptions;
 using SailingLibrary.Interfaces;
+using SailingLibrary.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
