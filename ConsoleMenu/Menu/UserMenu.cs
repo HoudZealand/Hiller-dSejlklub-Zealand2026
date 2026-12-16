@@ -12,7 +12,7 @@ namespace ConsoleMenu.Menu
 {
     public class UserMenu
     {
-        #region properties
+        #region Instance fields
         private MemberRepository _memberRepository = new();
         private EventRepository _eventRepository = new();
         private BoatRepository _boatRepository = new();
