@@ -1,4 +1,5 @@
-﻿using SailingLibrary.Interfaces;
+﻿using SailingLibrary.Exceptions;
+using SailingLibrary.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -32,7 +33,7 @@ namespace SailingLibrary.Services
 
         public void PrintAll()
         {
-            if (Count == 0) throw new NullReferenceException("Repository is empty!");
+            if (Count == 0) throw new RepositoryEmptyException("Repository is empty!");
             foreach(IBlogPost p in _blogPosts.Values)
             {
                 Console.WriteLine(p.ToString());
