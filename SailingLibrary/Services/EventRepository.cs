@@ -8,8 +8,10 @@ namespace SailingLibrary.Services
 {
     public class EventRepository : IEventRepository
     {
-        #region properties
+        #region Instance fields
         private Dictionary<int, IEvent> _events;
+        #endregion
+        #region properties
         public int Count { get { return _events.Count; } }
         #endregion
         #region constructor

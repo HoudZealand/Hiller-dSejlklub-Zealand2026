@@ -7,8 +7,10 @@ namespace SailingLibrary.Models
 {
     public class Event : IEvent
     {
-        #region properties
+        #region Instance fields
         private static int globalID;
+        #endregion 
+        #region properties
         private static int NewID { get { return ++globalID; } }
         public int ID { get; }
         public string Info { get; set; }

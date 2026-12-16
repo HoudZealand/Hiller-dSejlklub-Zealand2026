@@ -7,8 +7,10 @@ namespace SailingLibrary.Services
 {
     public class BlogPostRepository : IBlogPostRepository
     {
-        #region properties
+        #region Instance fields
         private Dictionary<int, IBlogPost> _blogPosts;
+        #endregion 
+        #region properties
         public int Count { get { return _blogPosts.Count; } }
         #endregion
         #region methods

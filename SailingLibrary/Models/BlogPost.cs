@@ -7,8 +7,10 @@ namespace SailingLibrary.Models
 {
     public class BlogPost : IBlogPost
     {
-        #region properties
+        #region Instance fields
         private static int globalId;
+        #endregion
+        #region properties
         private static int NewID { get { return ++globalId; } }
         public int ID { get; }
         public DateTime CreationDate { get; set; }

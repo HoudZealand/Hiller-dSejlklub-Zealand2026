@@ -8,8 +8,10 @@ namespace SailingLibrary.Services
 {
     public class BoatRepository : IBoatRepository
     {
-        #region properties
+        #region Instance fields
         public Dictionary<int, IBoat> _boats;
+        #endregion 
+        #region properties
         public int Count { get { return _boats.Count; } }
         #endregion
 
