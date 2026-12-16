@@ -7,13 +7,13 @@ namespace SailingLibrary.Interfaces
 {
     public interface IDamage
     {
-        #region properties
+        #region Properties
         DateTime CreationDate { get; }
         IMember DamageResponsible { get; }
         string Description { get; }
         #endregion
 
-        #region methods
+        #region Methods
         public string ToString();
 
         #endregion
