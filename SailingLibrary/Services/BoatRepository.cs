@@ -61,6 +61,7 @@ namespace SailingLibrary.Services
 
         public void RemoveBoat(int ID)
         {
+            if (!_boats.ContainsKey(ID)) throw new ArgumentException("Boat does not exist!");
             _boats.Remove(ID);
         }
 

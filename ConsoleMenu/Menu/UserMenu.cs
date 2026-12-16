@@ -89,13 +89,23 @@ namespace ConsoleMenu.Menu
                             string email = Console.ReadLine();
                             Console.WriteLine("Enter address:");
                             string address = Console.ReadLine();
-                            Console.WriteLine("Enter member type:");
-                            foreach (MemberType thisMemberType in Enum.GetValues(typeof(MemberType)))
+                            string chosenMember;
+                            while (true)
                             {
-                                Console.Write((int)thisMemberType + " ");
-                                Console.WriteLine(thisMemberType);
+                                Console.WriteLine("Enter member type:");
+                                foreach (MemberType thisMemberType in Enum.GetValues(typeof(MemberType)))
+                                {
+                                    Console.Write((int)thisMemberType + " ");
+                                    Console.WriteLine(thisMemberType);
+                                }
+                                chosenMember = Console.ReadLine();
+
+                                if (int.TryParse(chosenMember, out int memberIndex) && memberIndex >0 && memberIndex <= Enum.GetValues(typeof(MemberType)).Length)
+                                    break;
+
+                                Console.WriteLine($"Invalid input. Please enter digits between 1-{Enum.GetValues(typeof(MemberType)).Length} only.");
                             }
-                            MemberType memberType = (MemberType)Convert.ToInt32(Console.ReadLine());
+                            MemberType memberType = (MemberType)Convert.ToInt32(chosenMember);
                             AddMemberController addMemberController = new(name, phone, email, address, memberType, _memberRepository);
                             addMemberController.AddMember();
                             Console.WriteLine($"Member {name} has been added");
@@ -485,17 +495,49 @@ namespace ConsoleMenu.Menu
                         {
                             // remove boat
                             Console.WriteLine("Choice 12");
+                            if (_boatRepository.Count == 0)
+                            {
+                                Console.WriteLine("no boats are added");
+                                Console.ReadLine();
+                                break;
+                            }
                             Console.WriteLine("Enter ID of boat to remove:");
                             foreach (IBoat boat in _boatRepository.GetAll())
                             {
                                 Console.Write(boat.Name + " ");
                                 Console.WriteLine("ID: " + boat.ID);
                             }
-                            int removalID = Convert.ToInt32(Console.ReadLine());
-                            _boatRepository.RemoveBoat(removalID);
-                            Console.WriteLine("Boat removed");
-                            Console.ReadKey();
+                            string stringRemovalID = Console.ReadLine();
+                            while (stringRemovalID == null)
+                            {
+                                Console.WriteLine("Enter an ID");
+                                stringRemovalID = Console.ReadLine();
+                            }
+                            int removalID;
+                            try
+                            {
+                                removalID = int.Parse(stringRemovalID);
+                            }
+                            catch (Exception e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                                break;
+                            }
+                            try
+                            {
+                                _boatRepository.RemoveBoat(removalID);
+                            }
+                            catch (ArgumentException e)
+                            {
+                                Console.WriteLine(e.Message);
+                                Console.ReadLine();
+                                break;
+                            }
+                            Console.WriteLine("boat removed");
+                            Console.ReadLine();
                             break;
+                            
                         }
                     case "13":
                         {
@@ -516,7 +558,11 @@ namespace ConsoleMenu.Menu
                                 Console.Write((int)theBoatType + " ");
                                 Console.WriteLine(theBoatType);
                             }
-                            BoatType boatType = (BoatType)Convert.ToInt32(Console.ReadLine());
+                            BoatType boatType;
+                            while (!Enum.TryParse(Console.ReadLine(), out boatType) || !Enum.IsDefined(typeof(BoatType), boatType))
+                            {
+                                Console.WriteLine("Invalid boat type, try again");
+                            }
                             List<IBoat> BoatsByType = new();
                             BoatsByType = _boatRepository.GetBoatsByType(boatType);
                             if (BoatsByType.Count == 0)
