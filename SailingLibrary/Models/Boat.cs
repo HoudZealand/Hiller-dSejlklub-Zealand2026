@@ -8,8 +8,10 @@ namespace SailingLibrary.Models
 {
     public class Boat : IBoat
     {
-        #region properties
+        #region Instance fields
         private static int globalID;
+        #endregion 
+        #region properties
         private static int NewID { get { return ++globalID; } }
         
         public int ID { get; private set; }

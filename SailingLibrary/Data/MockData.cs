@@ -9,7 +9,7 @@ namespace SailingLibrary.Data
 {
     public class MockData
     {
-        #region properties
+        #region Instance fields
         static List<IMember> _memberData;
         static List<IBoat> _boatData;
         static List<IEvent> _eventData;
