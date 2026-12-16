@@ -18,7 +18,8 @@ namespace ConsoleMenu.Menu
         private BoatRepository _boatRepository = new();
         private BlogPostRepository _blogPostRepository = new();
 
-        private static string mainMenuChoices = "\t1. Add Member\n\t" +
+        private static string mainMenuChoices = "\t0. View Club Info\n\t" +
+                                                "1. Add Member\n\t" +
                                                 "2. Update Member\n\t" +
                                                 "3. Remove Member\n\t" +
                                                 "4. See All Members (non-admin)\n\t" +
@@ -69,6 +70,13 @@ namespace ConsoleMenu.Menu
                     // basically uden dem vil alle lokale variabler der bliver lavet være delt mellem
                     // alle cases i switch statementet.
                     // f.eks. name fra case 1 kan tilgås fra alle steder, hvilket kan være irriterende.
+                    case "0":
+                        {
+                            //print club info
+                            Console.WriteLine(ClubInfo.getInstance().ToString());
+                            Console.ReadLine();
+                            break;
+                        }
                     case "1":
                         {
                             // Add Member

@@ -27,7 +27,7 @@ namespace SailingLibrary.Models
         {
             if (theInstance == null)
             {
-                theInstance = new ClubInfo("Hillerød Sejlklub", "Niels Henrik Meedom");
+                theInstance = new ClubInfo("Hillerød Sejlklub", "Niels Henrik Meedom.");
             }
             return theInstance;
         }
