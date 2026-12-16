@@ -14,17 +14,19 @@ namespace SailingLibrary.Models
 
         public string Description { get; private set; }
         #endregion
-
+        #region constructor
         public Damage(DateTime creationDate, IMember damageResponsible, string description)
         {
             CreationDate = creationDate;
             DamageResponsible = damageResponsible;
             Description = description;
         }
-
+        #endregion
+        #region methods
         public override string ToString()
         {
             return $"{DamageResponsible.Name} har meldt følgende skade: {Description} d. {CreationDate.ToString("dd-MM-yyyy")}";
         }
-}
+        #endregion
+    }
 }

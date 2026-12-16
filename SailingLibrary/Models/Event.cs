@@ -7,6 +7,7 @@ namespace SailingLibrary.Models
 {
     public class Event : IEvent
     {
+        #region properties
         private static int globalID;
         private static int NewID { get { return ++globalID; } }
         public int ID { get; }
@@ -15,7 +16,8 @@ namespace SailingLibrary.Models
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
         public List<Registration> Registrations { get; set; }
-
+        #endregion
+        #region constructor
         public Event(string info, IMember creator, DateTime startDate, DateTime endDate)
         {
             ID = NewID;
@@ -25,7 +27,8 @@ namespace SailingLibrary.Models
             EndDate = endDate;
             Registrations = new List<Registration>();
         }
-
+        #endregion
+        #region methods
         public void PrintAllRegistered()
         {
             foreach(Registration r in Registrations)
@@ -38,5 +41,6 @@ namespace SailingLibrary.Models
         {
             return $"ID: {ID}, Creator: {Creator}, Info: {Info}, Start Date: {StartDate}, End Date: {EndDate}";
         }
+        #endregion
     }
 }
