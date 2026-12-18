@@ -61,14 +61,14 @@ namespace ConsoleMenu.Menu
             Console.WriteLine("Enter member type");
             _choices = "";
             MemberType memberType;
-            while(!Enum.TryParse(Console.ReadLine(), out memberType))
+            while (!Enum.TryParse(Console.ReadLine(), out memberType))
             {
                 Console.WriteLine("Enter member type");
             }
 
             _activeMenu = new Dictionary<int, int>();
             int choiceNo = 1;
-            for(int i = 0; i<_menuOptions.Count; i++)
+            for (int i = 0; i < _menuOptions.Count; i++)
             {
                 if (_accessors[memberType].Contains(_menuOptions[i].Item2))
                 {
@@ -89,7 +89,7 @@ namespace ConsoleMenu.Menu
             LoadMenuOptions();
             string selection = "";
             int selectionInt;
-            while(selection != "q")
+            while (selection != "q")
             {
                 Console.Clear();
                 Console.Write(_choices);
@@ -857,7 +857,11 @@ namespace ConsoleMenu.Menu
                         break;
                     }
                 default:
-                    Console.WriteLine("Angiv et tal fra 1..4 eller q for afslut");
-                    break;
+                    {
+                        Console.WriteLine("Angiv et tal fra 1..4 eller q for afslut");
+                        break;
+                    }
             }
         }
+    }
+}
