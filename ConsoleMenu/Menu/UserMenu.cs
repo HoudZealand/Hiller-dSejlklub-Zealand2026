@@ -230,8 +230,9 @@ namespace ConsoleMenu.Menu
                                 Console.ReadLine();
                                 break;
                             }
+
                             string[] fullStartTime = { "" };
-                            while (fullStartTime.Length < 3)
+                            while (fullStartTime.Length < 2)
                             {
                                 Console.WriteLine("Enter the start-time of the event (hh:mm format)");
                                 fullStartTime = Console.ReadLine().Split(':');
@@ -239,8 +240,8 @@ namespace ConsoleMenu.Menu
                             int startHour, startMinute;
                             try
                             {
-                                startHour = int.Parse(fullStartTime[1]);
-                                startMinute = int.Parse(fullStartTime[0]);
+                                startHour = int.Parse(fullStartTime[0]);
+                                startMinute = int.Parse(fullStartTime[1]);
                             }
                             catch(FormatException e)
                             {
@@ -252,7 +253,7 @@ namespace ConsoleMenu.Menu
 
 
                             string[] fullEndTime = { "" };
-                            while (fullEndTime.Length < 3)
+                            while (fullEndTime.Length < 2)
                             {
                                 Console.WriteLine("Enter the end-time of the event (hh:mm format)");
                                 fullEndTime = Console.ReadLine().Split(':');
@@ -260,8 +261,8 @@ namespace ConsoleMenu.Menu
                             int endHour, endMinute;
                             try
                             {
-                                endHour = int.Parse(fullEndTime[1]);
-                                endMinute = int.Parse(fullEndTime[0]);
+                                endHour = int.Parse(fullEndTime[0]);
+                                endMinute = int.Parse(fullEndTime[1]);
                             }
                             catch(FormatException e)
                             {
@@ -269,7 +270,9 @@ namespace ConsoleMenu.Menu
                                 Console.ReadLine();
                                 break;
                             }
-                            DateTime endDate = new DateTime(year, month, day, endHour, endMinute, 0);
+                            DateTime endDate = new DateTime(year, month, 
+                                                            endHour < startHour ? day + 1 : day, 
+                                                            endHour, endMinute, 0);
 
                             _eventRepository.AddEvent(new Event(info, creator, startDate, endDate));
 
